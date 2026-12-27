@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pelagic semi-modular synthesizer manual for Leviathan Pro in VCV Rack 2. Internal connections, modulation, MIDI, Dynamics models and patches.">
+<title>Pelagic User Manual - Leviathan Pro</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ink:#eef6ff; --muted:#a9b7c8; --deep:#070b12; --panel:#0e1520; --panel2:#121b29;
+  --cyan:#1cccd9; --purple:#7a5cff; --gold:#ebcc80; --line:#26364a; --paper:#f7f9fc;
+  --shadow:0 22px 60px rgba(0,0,0,.38);
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; background:radial-gradient(circle at 78% 10%,rgba(122,92,255,.14),transparent 30rem),radial-gradient(circle at 18% 22%,rgba(28,204,217,.11),transparent 28rem),var(--deep); color:var(--ink); line-height:1.62; }
+a { color:#7feaf1; }
+.layout { display:grid; grid-template-columns:250px minmax(0,1fr); max-width:1500px; margin:auto; }
+nav { position:sticky; top:0; height:100vh; padding:30px 24px; border-right:1px solid var(--line); background:rgba(7,11,18,.9); backdrop-filter:blur(18px); overflow:auto; }
+nav .brand-home { display:block; padding:0; border-radius:7px; }
+nav .brand-home:focus-visible { outline:2px solid var(--cyan); outline-offset:4px; }
+nav .brand-lockup { display:block; width:100%; max-width:200px; height:auto; margin:0 0 20px; border-radius:7px; box-shadow:0 10px 30px rgba(0,0,0,.28); }
+nav .brand { font-size:1.25rem; letter-spacing:.18em; font-weight:800; margin-bottom:2px; }
+nav .sub { color:var(--muted); font-size:.78rem; margin-bottom:28px; }
+nav a { display:block; color:#c7d3e1; text-decoration:none; padding:7px 0; font-size:.88rem; }
+nav a:hover { color:#fff; transform:translateX(2px); }
+nav .nav-actions { margin-top:24px; }
+button { border:1px solid rgba(28,204,217,.55); background:rgba(28,204,217,.1); color:var(--ink); padding:9px 12px; border-radius:999px; cursor:pointer; }
+main { min-width:0; }
+.kicker,.eyebrow { color:var(--cyan); text-transform:uppercase; letter-spacing:.2em; font-size:.72rem; font-weight:800; }
+h1 { font-size:clamp(4rem,9vw,8.4rem); line-height:.84; letter-spacing:-.075em; margin:16px 0 28px; background:linear-gradient(100deg,#865cff 0%,#c9a8ff 27%,#f6f9ff 49%,#77eaff 72%,#1cccd9 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 10px 28px rgba(50,124,210,.14)); }
+
+section { position:relative; isolation:isolate; padding:70px clamp(32px,7vw,110px); border-bottom:1px solid var(--line); scroll-margin-top:20px; overflow:hidden; }
+section::before { position:absolute; z-index:0; bottom:0; width:min(58vw,650px); aspect-ratio:959/376; background:url("../img/PerfectWave_KCrop.png") center bottom/contain no-repeat; content:""; opacity:.065; mix-blend-mode:screen; -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%); mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%); pointer-events:none; }
+section:nth-of-type(odd)::before { right:0; transform:scaleX(-1); -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 100%); mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 100%); }
+section:nth-of-type(even)::before { left:-5%; }
+section > * { position:relative; z-index:1; }
+h2 { font-size:clamp(2.1rem,4.7vw,4.2rem); line-height:1; letter-spacing:-.045em; margin:8px 0 18px; }
+h3 { line-height:1.18; margin:.2rem 0 .45rem; }
+p { margin:.45rem 0 1rem; }
+header,footer { padding:48px clamp(24px,6vw,90px) }
+header { background:linear-gradient(155deg,transparent,#17203566); }
+header p,section p { max-width:75ch; color:#c5d2e1 }
+header p { font-size:1.14rem }
+header .kicker { font-size:.78rem }
+h1 { padding-bottom:.17em; margin-bottom:8px }
+h2 { font-size:clamp(2rem,4vw,3.6rem); margin-bottom:28px }
+h3 { margin-top:1.6em; color:var(--gold) }
+strong { color:var(--ink) }
+figure { margin:2rem 0 0 }
+figure img { display:block; width:100%; height:auto; box-shadow:var(--shadow) }
+figure label { margin-right:1rem; cursor:pointer }
+figure input { accent-color:var(--cyan) }
+#light:checked ~ * .dark, #dark:checked ~ * .light, #clean:checked ~ .panel .area { display:none }
+.panel { position:relative; margin-top:14px }
+.area { position:absolute; inset:var(--box); border-radius:8px; color:var(--cyan) }
+.area:hover,.area:focus-visible { outline:3px solid currentColor; outline-offset:-2px; background:#1cccd91c }
+.area span,.guide h3::before {
+  display:grid; place-items:center; width:clamp(21px,2.3vw,30px); aspect-ratio:1;
+  background:#071521; color:var(--cyan); border:2px solid; border-radius:50%;
+  font:bold clamp(12px,1.2vw,16px)/1 system-ui; box-shadow:0 1px 5px #0009;
+}
+.area span { position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%) }
+.area:first-of-type,.area:first-of-type span,.guide li:first-child h3::before { color:var(--gold) }
+.area:first-of-type { outline:2px solid; outline-offset:-1px }
+.area:first-of-type span { left:auto; right:100%; transform:translateY(-50%) }
+.guide { list-style:none; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; counter-reset:area }
+.guide li { counter-increment:area; padding:18px; border:1px solid var(--line); border-radius:12px; background:var(--panel); scroll-margin-top:16px }
+.guide li:target { border-color:var(--cyan) }
+.guide h3 { display:flex; align-items:center; gap:10px; margin:0 0 8px; font-size:1.08rem }
+.guide h3::before { content:counter(area); flex:none }
+.guide p { font-size:1rem; margin:0 }
+.guide li:first-child { grid-column:1/-1; border-color:var(--gold) }
+.guide svg { float:right; width:clamp(76px,12vw,132px); margin:0 0 8px 16px; border-radius:8px }
+figcaption,footer { color:var(--muted); font-size:.9rem; margin-top:12px }
+table { border-collapse:collapse; width:100%; text-align:left }
+th,td { padding:12px 12px 12px 0; border-bottom:1px solid var(--line); vertical-align:top }
+th { color:var(--cyan); width:32% }
+td { color:#c5d2e1 }
+aside { border-left:3px solid var(--cyan); padding:14px 20px; background:#1cccd90d; margin:24px 0 }
+@media(max-width:1100px) {
+  .layout { display:block }
+  nav { position:static; height:auto; padding:18px 24px }
+  nav a { display:inline-block; margin-right:16px }
+  nav .brand-lockup { width:120px; margin-bottom:10px }
+  nav .sub,nav .nav-actions { margin:8px 0 }
+}
+@media(max-width:680px) {
+  .guide { grid-template-columns:1fr }
+  figure label { margin-right:5px; font-size:.85rem }
+  header,section,footer { padding:32px 18px }
+  table,tbody,tr,th,td { display:block; width:auto }
+  th { border:none; padding-bottom:0 }
+  td { padding-top:4px }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
+@media print {
+  .layout { display:block }
+  nav,section::before,figure label,figure input,figcaption { display:none }
+  header,section,footer { padding:12pt 0; overflow:visible }
+  body,body * { background:none; color:black; box-shadow:none; filter:none }
+  h1 { font-size:44pt; -webkit-text-fill-color:black }
+  h2 { font-size:22pt }
+  h2,h3 { break-after:avoid }
+  tr,aside,.panel { break-inside:avoid }
+  figure img { box-shadow:none }
+  .guide { display:block }
+  .guide li { background:white; break-inside:avoid; padding:8pt; margin-bottom:5pt }
+  .guide h3::before,.area span { background:white; color:black !important; box-shadow:none }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Manual navigation">
+  <a class="brand-home" href="../index.html#pro-modules"><img class="brand-lockup" src="../img/Branding_Logo_Crop_Only.png" alt="Leviathan Pro manuals"></a>
+  <div class="brand">PELAGIC</div>
+  <div class="sub">LEVIATHAN PRO USER MANUAL</div>
+  <a href="#panel">Main panel</a>
+  <a href="#routing">Internal connections</a>
+  <a href="#voice">Oscillator &amp; timbre</a>
+  <a href="#functions">Slope &amp; Contour</a>
+  <a href="#output">Dynamics &amp; output</a>
+  <a href="#midi">MIDI &amp; clock</a>
+  <a href="#math">Voltage Math</a>
+  <a href="#patches">Patch recipes</a>
+  <a href="#settings">Presets &amp; settings</a>
+  <div class="nav-actions"><button onclick="window.print()">Print / Save PDF</button></div>
+</nav>
+<main>
+<header>
+  <p class="kicker">Leviathan Pro · VCV Rack 2 · 48 HP</p>
+  <h1>Pelagic</h1>
+  <p>Pelagic is a monophonic, semi-modular synthesizer inspired by the Make Noise 0-Coast. The oscillator feeds two parallel paths. One carries the triangle directly to Balance. The other passes through Overtone and Multiply. Dynamics shapes the mix.</p>
+  <figure id="panel" aria-labelledby="panel-title">
+    <h2 id="panel-title">Main panel</h2>
+    <input type="radio" name="panel" id="light" checked> <label for="light">Light panel</label>
+    <input type="radio" name="panel" id="dark"> <label for="dark">Dark panel</label>
+    <input type="checkbox" id="clean"> <label for="clean">Hide numbers</label>
+    <div class="panel">
+      <img class="light" src="img/pelagic_light.png" width="1440" height="760" alt="Pelagic light panel">
+      <img class="dark" src="img/pelagic_dark.png" width="1440" height="760" alt="Pelagic dark panel">
+      <a class="area" style="--box:0 0 92% 95%;--y:50%" href="#gears" aria-label="1. Settings gears"><span>1</span></a>
+      <a class="area" style="--box:9% 83% 31% 0;--x:88%;--y:15%" href="#performance" aria-label="2. MIDI and clock"><span>2</span></a>
+      <a class="area" style="--box:0 61% 48% 17%;--x:13%;--y:15%" href="#osc" aria-label="3. Oscillator"><span>3</span></a>
+      <a class="area" style="--box:0 36% 48% 39%;--x:9%;--y:18%" href="#shaper" aria-label="4. Overtone and Multiply"><span>4</span></a>
+      <a class="area" style="--box:0 19% 48% 64%;--x:12%;--y:13%" href="#mix" aria-label="5. Balance"><span>5</span></a>
+      <a class="area" style="--box:8% 0 48% 81%;--x:56%;--y:56%" href="#line" aria-label="6. Dynamics and output"><span>6</span></a>
+      <a class="area" style="--box:69% 83% 0 0;--x:50%;--y:23%" href="#utility" aria-label="7. Voltage Math"><span>7</span></a>
+      <a class="area" style="--box:52% 41% 7% 17%;--x:17%;--y:10%" href="#rise" aria-label="8. Slope"><span>8</span></a>
+      <a class="area" style="--box:52% 0 7% 59%;--x:18%;--y:10%" href="#gate" aria-label="9. Contour"><span>9</span></a>
+    </div>
+    <figcaption>Select a numbered area for its description. Purple rings mark inputs and cyan rings mark outputs.
+      <a class="light" href="img/pelagic_light.png">Open full-size panel</a>
+      <a class="dark" href="img/pelagic_dark.png">Open full-size panel</a>
+    </figcaption>
+    <ol class="guide">
+      <li id="gears">
+        <svg viewBox="1125 0 75 54" aria-hidden="true">
+          <image class="light" href="img/pelagic_light.png" width="1200" height="633.333"/>
+          <image class="dark" href="img/pelagic_dark.png" width="1200" height="633.333"/>
+        </svg>
+        <h3>Settings gears</h3>
+        <p>Click the pair of gears in the upper-right corner of Pelagic to open <a href="#settings">Settings</a>. The controls appear over the sections they affect. Look over the timbre display for PRESET, over Balance for the scope scale and over Contour for Legato and the arpeggiator. Click the × where the gears were to return to the voice.</p>
+      </li>
+      <li id="performance">
+        <h3>MIDI &amp; clock</h3>
+        <p>Click the strip beneath the Pelagic logo to choose a MIDI device. Open the gears to assign <a href="#midi">MIDI A and B</a>. TAP TEMPO sets the main clock. The stepped trace tracks RAND.</p>
+      </li>
+      <li id="osc">
+        <h3>Oscillator</h3>
+        <p>Check carrier tuning below 1V/OCT. The triangle and square jacks give you the <a href="#voice">raw oscillator</a> even when Dynamics is closed.</p>
+      </li>
+      <li id="shaper">
+        <h3>Overtone &amp; Multiply</h3>
+        <p>Watch the upper trace as you shape the harmonics. The small <a href="#timbre">CV controls</a> have different zero points. Overtone starts fully left and Multiply starts at noon.</p>
+      </li>
+      <li id="mix">
+        <h3>Balance</h3>
+        <p>The percentages show the FUND and OVR shares. The gold waveform shows their <a href="#balance">combined signal</a> before Dynamics. Patch FUND to replace the triangle.</p>
+      </li>
+      <li id="line">
+        <h3>Dynamics &amp; output</h3>
+        <p>The large knob scales the voltage opening Dynamics. Take the <a href="#output">main output</a> from LINE. The small PHONES knob and OVL warning belong to the PHONES path.</p>
+      </li>
+      <li id="utility">
+        <h3>Voltage Math</h3>
+        <p>Use CH2 AMT to add an offset to CH1. Patch CH2 to <a href="#math">scale or invert</a> a second signal instead. Take the result from SUM.</p>
+      </li>
+      <li id="rise">
+        <h3>Slope</h3>
+        <p>Press CYCLE below the output jacks to repeat the <a href="#functions">rise and fall</a>. Read the rate below the graph. ENV OUT already feeds Multiply through its amount knob.</p>
+      </li>
+      <li id="gate">
+        <h3>Contour</h3>
+        <p>Follow the <a href="#contour">envelope</a> on the lower-right graph. ENV OUT drives Dynamics internally. EON goes high when the attack finishes.</p>
+      </li>
+    </ol>
+  </figure>
+</header>
+<!-- Intro video goes here when available. -->
+<section id="routing">
+  <p class="eyebrow">Signal flow</p>
+  <h2>Internal connections</h2>
+  <p>The blue lines on the panel trace the internal control routes. A cable at the destination replaces its source. Taking a copy from an output leaves the route intact.</p>
+  <table aria-label="Default input sources">
+    <tr><th scope="row">1V/OCT</th><td>MIDI A CV sets pitch. Patch here to sequence pitch externally while keeping MIDI articulation.</td></tr>
+    <tr><th scope="row">Contour GATE</th><td>MIDI A gate triggers and holds Contour. A cable here takes over articulation independently of pitch.</td></tr>
+    <tr><th scope="row">MULTIPLY CV</th><td>Slope ENV OUT feeds the small bipolar amount knob. Center it to remove this modulation.</td></tr>
+    <tr><th scope="row">Balance FUND</th><td>The oscillator triangle supplies the clean side. An external signal replaces just this side of the mix.</td></tr>
+    <tr><th scope="row">Dynamics CV</th><td>Normalled to Contour ENV OUT. The DYNAMICS knob attenuates either the internal envelope or the patched control voltage.</td></tr>
+    <tr><th scope="row">Voltage Math CH2</th><td>+10 V supplies a variable offset until you patch a signal into CH2.</td></tr>
+  </table>
+  <aside><strong>Two routes from Slope.</strong> Above roughly 80% effective OVERTONE, Slope also enters the shaper directly. This path survives a cable in MULTIPLY CV. Back OVERTONE down to isolate the Multiply modulation.</aside>
+</section>
+<section id="voice">
+  <p class="eyebrow">Audio path</p>
+  <h2>Oscillator &amp; timbre</h2>
+  <h3>Pitch and linear FM</h3>
+  <p>At the initial PITCH setting, 0 V gives 130.81 Hz. FINE spans ±100 cents. In the default Rack 1V/oct mode, MIDI note 60 matches 0 V. Choose <strong>MIDI pitch → Hardware offset</strong> in the context menu to use the hardware calibration instead.</p>
+  <p>LIN FM is AC-coupled. Use 1V/OCT for a steady offset. With a 100 Hz sine at 1 V peak, the frequency swings about ±15% at noon and ±59% at full FM. The Hz readout follows the carrier before FM, even when deep modulation shifts the pitch you hear.</p>
+  <p>The triangle and square outputs run continuously. The square swings from roughly −3 V to +5.5 V. Its asymmetry can shift the average setting when you patch it back into a CV input.</p>
+  <h3 id="timbre">Overtone and Multiply</h3>
+  <p>Turn Balance toward OVR to hear the shaper alone. Sweep OVERTONE to change the harmonic content entering the folder, then raise MULTIPLY to fold the waveform. A small change in OVERTONE can move a peak across a fold and change the effect of MULTIPLY.</p>
+  <p><strong>OVERTONE CV</strong> has a unipolar depth control. Start fully counterclockwise and turn up to pass more CV. For inversion, run the signal through Voltage Math CH2. <strong>MULTIPLY CV</strong> has a bipolar control. Noon gives zero modulation, clockwise adds CV and counterclockwise inverts it.</p>
+  <p>The upper trace previews one cycle at the current settings, including CV. It scales the shape to fit, so use it to compare folds. Fast modulation can change between display updates.</p>
+  <h3 id="balance">Balance</h3>
+  <p>The gold trace shows the actual mix before Dynamics. Turn toward FUND to bring back the triangle or the signal at FUND. With Balance CV patched, the knob sets how strongly the voltage moves the mix toward OVR. Even a cable carrying 0 V can change the blend. Check the FUND and OVR readouts after patching.</p>
+  <p>If both traces move but LINE is silent, check Dynamics CV and Contour GATE. Both displays sit upstream of the final gate.</p>
+</section>
+<section id="functions">
+  <p class="eyebrow">Function generators</p>
+  <h2>Slope &amp; Contour</h2>
+  <h3>Slope timing and retriggering</h3>
+  <p>TRIG starts a rise and fall. CYCLE repeats the pair. RISE and FALL set the two durations, while CURVE changes the shape and timing. Read the individual times beside the graph and the period and frequency below it. Positive TIME CV speeds up the cycle, and negative CV slows it down.</p>
+  <p>Slope ignores triggers during the rise. A trigger during the fall starts a new rise. Right-click and choose <strong>Slope retrigger → Analog</strong> to rise from the current voltage or <strong>Digital</strong> to restart at zero. Digital gives a consistent starting level but can introduce a sharp step.</p>
+  <p><strong>EOC</strong> goes high when the fall finishes. It stays high through idle and the next rise, then goes low at the peak. In Cycle mode, changing the Rise/Fall ratio changes the duty cycle at EOC.</p>
+  <h3 id="contour">Contour and gate height</h3>
+  <p>ONSET sets the attack. Even a short trigger lets the attack finish. DEC sets the fall toward SUSTAIN and the release after gate-off. Positive DECAY CV lengthens the fall, and negative CV shortens it. Recheck the time readouts after moving LIN / EXP.</p>
+  <p>Gate height sets the available sustain voltage. At full SUSTAIN, an external gate holds about 0.93 V per volt of input, up to a 10 V gate. The attack reaches at least 8 V, so a 5 V gate can produce a pronounced accent even at full sustain.</p>
+  <table aria-label="Approximate held Contour ENV OUT at full Sustain">
+    <tr><th scope="row">5 V gate</th><td>4.65 V held at Contour ENV OUT</td></tr>
+    <tr><th scope="row">10 V gate</th><td>9.3 V held</td></tr>
+    <tr><th scope="row">MIDI A note</th><td>9.2 V held at full SUSTAIN, about 3.45 V at noon</td></tr>
+  </table>
+  <p><strong>EON</strong> goes high at the end of Onset and stays high until release finishes. Patch it to Slope TRIG for a second envelope that starts at the attack peak.</p>
+</section>
+<section id="output">
+  <p class="eyebrow">Articulation</p>
+  <h2>Dynamics &amp; output</h2>
+  <p>DYNAMICS controls how much of Contour or the patched CV reaches the gate. For a sustained drone, leave both Voltage Math inputs empty, patch SUM to Dynamics CV and turn CH2 AMT clockwise from center.</p>
+  <h3>Choosing a Dynamics model</h3>
+  <p>Right-click → <strong>Dynamics</strong>. Compare models with the same short Contour and listen to the tail. Switching briefly fades the audio while notes continue.</p>
+  <table aria-label="Dynamics models">
+    <tr><th scope="row">OTA (0-Coast)</th><td>The default. Fast response with a gentle one-pole low-pass filter. Contour controls the tail.</td></tr>
+    <tr><th scope="row">Vactrol Combo</th><td>Level and brightness decay together for a darker pluck.</td></tr>
+    <tr><th scope="row">Vactrol Lowpass</th><td>Emphasizes the resonant filter sweep.</td></tr>
+    <tr><th scope="row">Vactrol VCA</th><td>Changes level with little filtering.</td></tr>
+    <tr><th scope="row">Clean</th><td>Follows the control envelope immediately.</td></tr>
+  </table>
+  <aside><strong>Why a louder gate can sound brighter.</strong> With DYNAMICS full clockwise, the OTA starts opening near +0.4 V and reaches about 99% gain at +3.1 V. The cutoff continues to rise after the gain has nearly leveled off.</aside>
+  <h3>LINE, PHONES and OVL</h3>
+  <p>LINE carries the Dynamics output. PHONES carries the same mono signal through its own level control and matches LINE at full clockwise. OVL warns when the PHONES signal exceeds about ±4 V. Turning down PHONES leaves LINE unchanged.</p>
+</section>
+<section id="midi">
+  <p class="eyebrow">Performance</p>
+  <h2>MIDI &amp; clock</h2>
+  <p>Click the MIDI strip to select a device. Open the gear at the upper right for Settings. MIDI A drives the internal voice. MIDI B brings two assignable signals out to the patch bay.</p>
+  <table aria-label="MIDI routing and LFO timing">
+    <tr><th scope="row">MIDI A CV</th><td>Defaults to Note → pitch. LFO selects a triangle at LFO RATE.</td></tr>
+    <tr><th scope="row">MIDI A gate</th><td>Defaults to Note on → Contour. LFO selects a square at the main clock rate.</td></tr>
+    <tr><th scope="row">B CV</th><td>Defaults to velocity. LFO selects a triangle at LFO RATE.</td></tr>
+    <tr><th scope="row">B GATE</th><td>Defaults to the mod wheel. Choose Note on to trigger Slope from the keyboard, or LFO for a square at LFO RATE.</td></tr>
+  </table>
+  <p>Each side has its own channel, minimum velocity, bend span and aftertouch settings. If B responds to different notes than A, compare their channel and velocity settings first.</p>
+  <h3>Three ways to set the clock</h3>
+  <p>Tap <strong>TAP TEMPO</strong> for the internal clock, patch pulses into TEMPO for external timing, or enable MIDI clock in Settings. MIDI clock starts off. The TEMPO input divisor sets how many incoming pulses count as one step. Take the clock from CLOCK and the stepped random voltage from RAND. The history shows the last 1.5 seconds on a 0–10 V scale, newest at right.</p>
+  <p>For an independent LFO, tap twice in <strong>Settings → LFO RATE</strong> to mark one cycle, or click the frequency and enter 0.02–20 Hz. Press Enter to apply. The initial rate is 2 Hz.</p>
+  <h3>Arpeggiator</h3>
+  <p>Enable Arpeggiator and choose Traditional or Latch &amp; Shift. In Latch &amp; Shift, press NOTE CLR to empty both note lists while leaving the arp enabled. Hold NOTE CLR as you play the replacement pattern. For a fresh Contour attack on overlapping notes, switch Legato off.</p>
+</section>
+<section id="math">
+  <p class="eyebrow">CV utility</p>
+  <h2>Voltage Math</h2>
+  <p>CH1 passes at unity. CH2 AMT ranges from −1 through zero at noon to +1. SUM soft-limits at high levels.</p>
+  <aside><strong>SUM ≈ CH1 + (CH2 × CH2 AMT)</strong></aside>
+  <p>Leave CH2 empty to add or subtract up to 10 V. For a bipolar random source, patch RAND to CH1 and set CH2 AMT to −0.5. The nominal 0–10 V steps now span −5 to +5 V. To scale a signal without adding an offset, use CH2 alone.</p>
+</section>
+<section id="patches">
+  <p class="eyebrow">Self-patching</p>
+  <h2>Patch recipes</h2>
+  <p>Start each patch with LINE connected and the internal routes intact. Play notes over MIDI A unless the patch supplies its own gate.</p>
+  <h3>01 · A second attack</h3>
+  <p><strong>Contour EON → Slope TRIG</strong></p>
+  <p>Switch CYCLE off. Set ONSET near 100 ms, Slope RISE near 10 ms and FALL near 200 ms. Bring Balance toward OVR and turn the MULTIPLY amount clockwise from noon. Hold a note. The brightness should swell just as the attack peaks. Increase ONSET to move that accent later. Let Contour release fully between notes so EON can rise again.</p>
+  <h3>02 · Velocity opens the folds</h3>
+  <p><strong>B CV → MULTIPLY CV</strong></p>
+  <p>Choose Velocity for MIDI B CV and match its channel to A. Set MULTIPLY low, its amount just clockwise of noon and Balance toward OVR. Alternate soft and hard strikes. Increase the amount until hard notes acquire a distinct extra fold. Keep OVERTONE below 80% to hear velocity alone, then engage CYCLE and raise OVERTONE to bring Slope back through the shaper.</p>
+  <h3>03 · Clocked variations</h3>
+  <p><strong>CLOCK → Contour GATE · RAND → CH1 · SUM → OVERTONE CV</strong></p>
+  <p>Tap a slow tempo. Set CH2 AMT to −0.5 with CH2 empty. Start OVERTONE at noon with a small positive CV amount. Favor OVR and shorten DEC for separate hits. Move CH2 AMT toward noon to bias the sequence toward brighter settings without changing its voltage span.</p>
+  <h3>04 · External voice through Dynamics</h3>
+  <p><strong>External audio → FUND · Slope ENV OUT → Dynamics CV</strong></p>
+  <p>Turn Balance fully toward FUND, enable CYCLE and set a short rise with a long fall. Compare OTA with Vactrol Combo. Then bring in OVR to layer Pelagic’s oscillator over the external signal. Patch both oscillators to the same pitch CV to keep the interval fixed.</p>
+</section>
+<section id="settings">
+  <p class="eyebrow">Rack reference</p>
+  <h2>Presets &amp; settings</h2>
+  <p>Use the preset selector in Settings or right-click → <strong>Preset</strong>. A sound preset changes the sound controls, Cycle, Slope retrigger and Dynamics model. An asterisk marks edits since loading. The preset preserves PITCH, FINE, PHONES, Voltage Math, MIDI settings, calibration, quality and block size. Existing cables still determine which internal connections are active.</p>
+  <h3>Timing and CPU</h3>
+  <p><strong>Processing block size</strong> defaults to 32 samples. A block of N samples adds N − 1 samples of buffering, about 0.65 ms at 48 kHz for the default. A single direct self-patch preserves timing. Feedback through another module or a self-patch stacked with other cables incurs the extra delay. Choose 1 for those timing-sensitive loops.</p>
+  <p><strong>Quality → Oversampling</strong> offers High, Balanced, Economy and Potato. The menu shows the factor at your sample rate. Lower factors save CPU but can increase aliasing. Potato disables oversampling. Listen at high pitches with MULTIPLY raised when comparing settings.</p>
+  <h3>Display and recovery</h3>
+  <p><strong>Balance scale</strong> offers Fixed for comparing levels and Auto for inspecting quiet waveforms. <strong>Theme</strong> follows Rack in Auto or saves Light or Dark for this instance.</p>
+  <p>Bypass clears held notes, mod wheel and pitch bend on resume. Play a fresh note after re-enabling the module. To reset MIDI settings, use <strong>Restore MIDI defaults (power cycle)</strong>. Oscillator calibration has a separate restore command.</p>
+</section>
+<footer>Pelagic User Manual · Leviathan Pro · <a href="../index.html#pro-modules">All manuals</a></footer>
+</main>
+</div>
+</body>
+</html>

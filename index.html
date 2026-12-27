@@ -71,6 +71,8 @@
     .badge-planned { display:inline-block; padding:4px 10px; border-radius:999px; font-size:.68rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; background:rgba(255,255,255,.04); color:var(--muted); border:1px solid var(--line); }
 
     footer { display:flex; justify-content:space-between; gap:28px; padding:28px 0; border-top:1px solid var(--line); color:var(--muted); font-size:.78rem; }
+    .pelagic-preview { flex-direction:column; padding:14px; }
+    .pelagic-preview img { width:min(100%,270px); }
     @media (max-width:760px) {
       .shell { width:min(100% - 2rem,1180px); }
       .site-header { flex-wrap:wrap; gap:12px 24px; padding-block:18px; }
@@ -118,7 +120,7 @@
             <p class="eyebrow">Flagship & Premium Instruments</p>
             <h2 id="pro-modules-title">Leviathan Pro</h2>
           </div>
-          <p class="section-note">Dedicated instruments engineered for high-precision acoustic analysis, multi-core filtering, and advanced performance.</p>
+          <p class="section-note">Explore Pelagic’s semi-modular voice and Bifurx’s dual-focus filtering and spectrum analysis.</p>
         </header>
 
         <div class="manual-grid">
@@ -132,6 +134,19 @@
               <p class="eyebrow">Dual-focus multimode filter</p>
               <h3>Bifurx</h3>
               <p>Learn the signal flow, controls, filter modes, display, CV behavior, and six starting patches for Bifurx's dual-focus filtering engine.</p>
+              <div class="open-label">Open user manual <span aria-hidden="true">→</span></div>
+            </div>
+          </a>
+          <a class="manual-card" href="manuals/Pelagic_User_Manual.html" aria-label="Open the Pelagic user manual">
+            <div class="module-preview pelagic-preview">
+              <img src="manuals/img/pelagic_light.png" alt="Pelagic light panel">
+              <img src="manuals/img/pelagic_dark.png" alt="Pelagic dark panel">
+            </div>
+            <div class="manual-copy">
+              <span class="status">Manual available</span>
+              <p class="eyebrow">Semi-modular synthesizer</p>
+              <h3>Pelagic</h3>
+              <p>Trace the internal connections, compare Dynamics models, and patch Slope, Contour and MIDI B into the voice.</p>
               <div class="open-label">Open user manual <span aria-hidden="true">→</span></div>
             </div>
           </a>
