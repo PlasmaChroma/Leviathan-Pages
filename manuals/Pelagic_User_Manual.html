@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Pelagic semi-modular synthesizer manual for Leviathan Pro in VCV Rack 2. Internal connections, modulation, MIDI, Dynamics models and patches.">
 <title>Pelagic User Manual - Leviathan Pro</title>
+<link rel="stylesheet" href="pelagic-panel.css">
+<script defer src="pelagic-panel.js"></script>
+<script defer src="pelagic-demo.js"></script>
 <style>
 :root {
   color-scheme: dark;
@@ -25,9 +28,21 @@ nav .brand { font-size:1.25rem; letter-spacing:.18em; font-weight:800; margin-bo
 nav .sub { color:var(--muted); font-size:.78rem; margin-bottom:28px; }
 nav a { display:block; color:#c7d3e1; text-decoration:none; padding:7px 0; font-size:.88rem; }
 nav a:hover { color:#fff; transform:translateX(2px); }
+nav .demo-link { color:var(--cyan); font-weight:600 }
 nav .nav-actions { margin-top:24px; }
 button { border:1px solid rgba(28,204,217,.55); background:rgba(28,204,217,.1); color:var(--ink); padding:9px 12px; border-radius:999px; cursor:pointer; }
 main { min-width:0; }
+#timbre-demo { padding:clamp(14px,3vw,26px); margin:24px 0; background:var(--panel); border:1px solid var(--line); border-radius:14px }
+.demo-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:18px }
+.demo-controls output { float:right; font-variant-numeric:tabular-nums; color:var(--cyan) }
+.demo-controls input { display:block; width:100%; height:28px; margin:4px 0; accent-color:var(--cyan); cursor:pointer }
+.demo-actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:12px }
+.demo-actions button:first-child { background:var(--cyan); color:var(--deep); font-weight:bold; min-width:7em }
+.demo-actions select { font:inherit; color:var(--ink); background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:6px }
+#demo-phrase { position:relative; height:48px; margin:0 0 18px; background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 12.5%) }
+#demo-phrase span { position:absolute; height:5px; background:#788baa; border-radius:3px }
+#demo-phrase .active { background:var(--gold); box-shadow:0 0 8px #ebcc8055 }
+#timbre-demo small:not([hidden]) { display:block; color:var(--muted); margin-top:12px }
 .kicker,.eyebrow { color:var(--cyan); text-transform:uppercase; letter-spacing:.2em; font-size:.72rem; font-weight:800; }
 h1 { font-size:clamp(4rem,9vw,8.4rem); line-height:.84; letter-spacing:-.075em; margin:16px 0 28px; background:linear-gradient(100deg,#865cff 0%,#c9a8ff 27%,#f6f9ff 49%,#77eaff 72%,#1cccd9 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 10px 28px rgba(50,124,210,.14)); }
 
@@ -96,8 +111,10 @@ aside { border-left:3px solid var(--cyan); padding:14px 20px; background:#1cccd9
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
 @media print {
+  #timbre-demo { display:none }
   .layout { display:block }
-  nav,section::before,figure label,figure input,figcaption { display:none }
+  nav,section::before,figure label,figure input,#panel figcaption,.full-map { display:none }
+  .board-map { break-inside:avoid }
   header,section,footer { padding:12pt 0; overflow:visible }
   body,body * { background:none; color:black; box-shadow:none; filter:none }
   h1 { font-size:44pt; -webkit-text-fill-color:black }
@@ -118,8 +135,9 @@ aside { border-left:3px solid var(--cyan); padding:14px 20px; background:#1cccd9
   <div class="brand">PELAGIC</div>
   <div class="sub">LEVIATHAN PRO USER MANUAL</div>
   <a href="#panel">Main panel</a>
-  <a href="#routing">Internal connections</a>
   <a href="#voice">Oscillator &amp; timbre</a>
+  <a class="demo-link" href="#timbre">▶ Play the demo</a>
+  <a href="#routing">Internal connections</a>
   <a href="#functions">Slope &amp; Contour</a>
   <a href="#output">Dynamics &amp; output</a>
   <a href="#midi">MIDI &amp; clock</a>
@@ -132,7 +150,8 @@ aside { border-left:3px solid var(--cyan); padding:14px 20px; background:#1cccd9
 <header>
   <p class="kicker">Leviathan Pro · VCV Rack 2 · 48 HP</p>
   <h1>Pelagic</h1>
-  <p>Pelagic is a monophonic, semi-modular synthesizer inspired by the Make Noise 0-Coast. The oscillator feeds two parallel paths. One carries the triangle directly to Balance. The other passes through Overtone and Multiply. Dynamics shapes the mix.</p>
+  <p>Pelagic is a monophonic, semi-modular synthesizer in Leviathan Pro. The oscillator feeds two parallel paths. One carries the triangle directly to Balance. The other passes through Overtone and Multiply. Dynamics shapes the mix.</p>
+  <aside>Pelagic draws inspiration from the Make Noise 0-Coast. Leviathan Pro is unaffiliated with Make Noise, which does not sponsor or endorse Pelagic or this manual.</aside>
   <figure id="panel" aria-labelledby="panel-title">
     <h2 id="panel-title">Main panel</h2>
     <input type="radio" name="panel" id="light" checked> <label for="light">Light panel</label>
@@ -170,7 +189,7 @@ aside { border-left:3px solid var(--cyan); padding:14px 20px; background:#1cccd9
       </li>
       <li id="osc">
         <h3>Oscillator</h3>
-        <p>Check carrier tuning below 1V/OCT. The triangle and square jacks give you the <a href="#voice">raw oscillator</a> even when Dynamics is closed.</p>
+        <p>Check carrier tuning below 1V/OCT. The triangle and square jacks give you the <a href="#pitch-fm">raw oscillator</a> even when Dynamics is closed.</p>
       </li>
       <li id="shaper">
         <h3>Overtone &amp; Multiply</h3>
@@ -200,6 +219,74 @@ aside { border-left:3px solid var(--cyan); padding:14px 20px; background:#1cccd9
   </figure>
 </header>
 <!-- Intro video goes here when available. -->
+<section id="voice">
+  <p class="eyebrow">Audio path</p>
+  <h2>Oscillator &amp; timbre</h2>
+  <h3 id="timbre">Overtone and Multiply</h3>
+  <p>Turn Balance toward OVR to hear the shaper alone. Sweep OVERTONE to change the harmonic content entering the folder, then raise MULTIPLY to fold the waveform. A small change in OVERTONE can move a peak across a fold and change the effect of MULTIPLY.</p>
+  <div id="timbre-demo" role="group" aria-label="Interactive Pelagic synthesizer" hidden>
+    <div class="voice-head">
+      <strong>Play Pelagic</strong>
+    </div>
+    <div class="demo-actions">
+      <button type="button" id="demo-play" disabled>Play</button>
+      <select id="demo-mode" aria-label="Playback mode">
+        <option value="loop">Melody · 100 BPM</option>
+        <option value="tone">Steady tone</option>
+      </select>
+      <select id="demo-octave" aria-label="Melody octave">
+        <option value="0.5" selected>Default octave</option>
+        <option value="1">+1 octave</option>
+        <option value="0.25">−1 octave</option>
+      </select>
+      <button type="button" id="demo-reset" disabled>Reset patch</button>
+      <span role="status"></span>
+    </div>
+    <div id="voice-view" hidden>
+      <div class="voice-scroll">
+        <svg id="voice-svg" viewBox="0 0 720 380" role="group" aria-label="Pelagic voice controls and patch ports">
+          <defs>
+            <radialGradient id="knob-face" cx=".36" cy=".26" r=".78">
+              <stop stop-color="#435167"/><stop offset=".55" stop-color="#212b3b"/><stop offset="1" stop-color="#090e17"/>
+            </radialGradient>
+            <linearGradient id="rim" x2=".25" y2="1">
+              <stop stop-color="#e0ecf2"/><stop offset=".36" stop-color="#536477"/><stop offset=".65" stop-color="#202c3d"/><stop offset="1" stop-color="#8194a7"/>
+            </linearGradient>
+          </defs>
+          <g id="voice-wiring"></g>
+          <image href="img/pelagic-labels.svg" width="720" height="380"/>
+        </svg>
+      </div>
+      <div class="voice-strip">
+        <output id="voice-readout">Drag a knob vertically or use the arrow keys.</output>
+        <button type="button" id="voice-unpatch">Clear cables</button>
+      </div>
+      <div class="voice-options">
+        <label>Dynamics <select id="voice-model"><option value="4">OTA</option><option value="1">Vactrol Combo</option><option value="2">Vactrol Lowpass</option><option value="3">Vactrol VCA</option><option value="0">Clean</option></select></label>
+        <label>Listen <select id="voice-monitor"><option value="13">Line</option><option value="12">Phones</option><option value="6">Triangle</option><option value="7">Square</option></select></label>
+        <label>Quality <select id="voice-quality"><option value="1">Balanced</option><option value="0">High</option><option value="2">Economy</option><option value="3">Potato</option></select></label>
+        <label>Retrigger <select id="voice-retrigger"><option value="1">Analog</option><option value="0">Digital</option></select></label>
+      </div>
+      <small>Drag a cable between a cyan output and a purple input in either direction. Drag a plug to move it, or drop it on empty space to unplug. Ctrl-drag to stack a new cable. Shift-click removes the top plug. Esc cancels.</small>
+      <small>Drag knobs vertically, hold Shift for fine adjustments, or double-click to reset. You can also tap two jacks to patch.</small>
+      <small>Try Slope ENV OUT → Overtone CV and turn up the small Overtone amount. Melody triggers Slope and gates Contour. For a repeating sweep on a held tone, turn on Cycle. The dimmed MIDI, clock and random controls require the separate controller.</small>
+    </div>
+    <div class="demo-controls">
+      <label hidden>Pitch <output for="demo-pitch"></output><input id="demo-pitch" type="range" min="33" max="69" value="45" step="1"></label>
+    </div>
+    <div id="demo-phrase" aria-hidden="true"></div>
+    <small id="demo-engine">Press Play to load PelagicVoice · 2.8 MB</small>
+  </div>
+  <p><strong>OVERTONE CV</strong> has a unipolar depth control. Start fully counterclockwise and turn up to pass more CV. For inversion, run the signal through Voltage Math CH2. <strong>MULTIPLY CV</strong> has a bipolar control. Noon gives zero modulation, clockwise adds CV and counterclockwise inverts it.</p>
+  <p>The upper trace previews one cycle at the current settings, including CV. It scales the shape to fit, so use it to compare folds. Fast modulation can change between display updates.</p>
+  <h3 id="pitch-fm">Pitch and linear FM</h3>
+  <p>At the initial PITCH setting, 0 V gives 130.81 Hz. FINE spans ±100 cents. In the default Rack 1V/oct mode, MIDI note 60 matches 0 V. Choose <strong>MIDI pitch → Hardware offset</strong> in the context menu to use the hardware calibration instead.</p>
+  <p>LIN FM is AC-coupled. Use 1V/OCT for a steady offset. With a 100 Hz sine at 1 V peak, the frequency swings about ±15% at noon and ±59% at full FM. The Hz readout follows the carrier before FM, even when deep modulation shifts the pitch you hear.</p>
+  <p>The triangle and square outputs run continuously. The square swings from roughly −3 V to +5.5 V. Its asymmetry can shift the average setting when you patch it back into a CV input.</p>
+  <h3 id="balance">Balance</h3>
+  <p>The gold trace shows the actual mix before Dynamics. Turn toward FUND to bring back the triangle or the signal at FUND. With Balance CV patched, the knob sets how strongly the voltage moves the mix toward OVR. Even a cable carrying 0 V can change the blend. Check the FUND and OVR readouts after patching.</p>
+  <p>If both traces move but LINE is silent, check Dynamics CV and Contour GATE. Both displays sit upstream of the final gate.</p>
+</section>
 <section id="routing">
   <p class="eyebrow">Signal flow</p>
   <h2>Internal connections</h2>
@@ -213,21 +300,6 @@ aside { border-left:3px solid var(--cyan); padding:14px 20px; background:#1cccd9
     <tr><th scope="row">Voltage Math CH2</th><td>+10 V supplies a variable offset until you patch a signal into CH2.</td></tr>
   </table>
   <aside><strong>Two routes from Slope.</strong> Above roughly 80% effective OVERTONE, Slope also enters the shaper directly. This path survives a cable in MULTIPLY CV. Back OVERTONE down to isolate the Multiply modulation.</aside>
-</section>
-<section id="voice">
-  <p class="eyebrow">Audio path</p>
-  <h2>Oscillator &amp; timbre</h2>
-  <h3>Pitch and linear FM</h3>
-  <p>At the initial PITCH setting, 0 V gives 130.81 Hz. FINE spans ±100 cents. In the default Rack 1V/oct mode, MIDI note 60 matches 0 V. Choose <strong>MIDI pitch → Hardware offset</strong> in the context menu to use the hardware calibration instead.</p>
-  <p>LIN FM is AC-coupled. Use 1V/OCT for a steady offset. With a 100 Hz sine at 1 V peak, the frequency swings about ±15% at noon and ±59% at full FM. The Hz readout follows the carrier before FM, even when deep modulation shifts the pitch you hear.</p>
-  <p>The triangle and square outputs run continuously. The square swings from roughly −3 V to +5.5 V. Its asymmetry can shift the average setting when you patch it back into a CV input.</p>
-  <h3 id="timbre">Overtone and Multiply</h3>
-  <p>Turn Balance toward OVR to hear the shaper alone. Sweep OVERTONE to change the harmonic content entering the folder, then raise MULTIPLY to fold the waveform. A small change in OVERTONE can move a peak across a fold and change the effect of MULTIPLY.</p>
-  <p><strong>OVERTONE CV</strong> has a unipolar depth control. Start fully counterclockwise and turn up to pass more CV. For inversion, run the signal through Voltage Math CH2. <strong>MULTIPLY CV</strong> has a bipolar control. Noon gives zero modulation, clockwise adds CV and counterclockwise inverts it.</p>
-  <p>The upper trace previews one cycle at the current settings, including CV. It scales the shape to fit, so use it to compare folds. Fast modulation can change between display updates.</p>
-  <h3 id="balance">Balance</h3>
-  <p>The gold trace shows the actual mix before Dynamics. Turn toward FUND to bring back the triangle or the signal at FUND. With Balance CV patched, the knob sets how strongly the voltage moves the mix toward OVR. Even a cable carrying 0 V can change the blend. Check the FUND and OVR readouts after patching.</p>
-  <p>If both traces move but LINE is silent, check Dynamics CV and Contour GATE. Both displays sit upstream of the final gate.</p>
 </section>
 <section id="functions">
   <p class="eyebrow">Function generators</p>
@@ -262,6 +334,14 @@ aside { border-left:3px solid var(--cyan); padding:14px 20px; background:#1cccd9
   <aside><strong>Why a louder gate can sound brighter.</strong> With DYNAMICS full clockwise, the OTA starts opening near +0.4 V and reaches about 99% gain at +3.1 V. The cutoff continues to rise after the gain has nearly leveled off.</aside>
   <h3>LINE, PHONES and OVL</h3>
   <p>LINE carries the Dynamics output. PHONES carries the same mono signal through its own level control and matches LINE at full clockwise. OVL warns when the PHONES signal exceeds about ±4 V. Turning down PHONES leaves LINE unchanged.</p>
+  <h3>Hardware reference for the OTA model</h3>
+  <p>OTA stands for operational transconductance amplifier. On the 2017 0-Coast board shown below, look for IC20 and IC23 in the orange group on the right. The map identifies both as LM13700 chips. In Pelagic, try switching from OTA to Clean with the same Contour to hear how the OTA model changes brightness as the gate opens.</p>
+  <figure class="board-map">
+    <img src="img/0-Coast%20Board.png" width="2200" height="1195" loading="lazy" alt="2017 Make Noise 0-Coast circuit board with component labels grouped by function. Orange marks Balance, Dynamics and output on the right.">
+    <figcaption>Independent study of a 2017 Make Noise 0-Coast. The color coding shows our interpretation of the circuit sections on this board. Make Noise did not produce or endorse this annotated photograph.
+      <a class="full-map" href="img/0-Coast%20Board.png">Open the full-size board map</a>
+    </figcaption>
+  </figure>
 </section>
 <section id="midi">
   <p class="eyebrow">Performance</p>

@@ -1,0 +1,264 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="243.840000000000mm" height="128.693333333333mm" viewBox="0 0 720 380" version="1.1" id="svg99" sodipodi:docname="Pelagic.svg" inkscape:version="1.4.3 (0d15f75, 2025-12-25)">
+  <defs id="defs99" />
+  <title id="title1">Pelagic / Clear Flow layout 01 / 48 HP</title>
+  <g id="unused_legacy" style="display:none">
+    <circle id="DYNAMICS_LIGHT" cx="651" cy="69" r="2" fill="#94e67b" fill-opacity="0.55" stroke="#94e67b" stroke-width="0.8" style="display:inline">
+      <title id="title69">DYNAMICS_LIGHT: 4 px; light_sites</title>
+    </circle>
+    <circle id="OSC_CALIBRATION_TRIM_PARAM" cx="260" cy="175" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8" r="8.9277601" style="display:inline">
+      <title id="title30">OSC_CALIBRATION_TRIM_PARAM: 17.8555 px; parameters</title>
+    </circle>
+  </g>
+  <g id="panel_elements">
+    <g id="section_div_lines" style="display:none">
+      <path d="M 12,275.88914 H 116" fill="none" stroke="#344250" stroke-width="0.55" id="path4" />
+      <path d="M 124,9 V 366" fill="none" stroke="#344250" stroke-width="0.55" id="path5" />
+      <path d="M 278,25.000985 V 192" fill="none" stroke="#344250" stroke-width="0.674618" id="path5-divider-2" />
+      <path d="M 460,25 V 192" fill="none" stroke="#344250" stroke-width="0.55" id="path5-divider-3" />
+      <path d="M 580.63033,25 V 192" fill="none" stroke="#344250" stroke-width="0.55" id="path5-divider-4" />
+      <path d="M 422,208 V 336" fill="none" stroke="#344250" stroke-width="0.55" id="path5-divider-5" />
+      <path d="M 132,201 H 710" fill="none" stroke="#344250" stroke-width="0.55" id="path6" />
+    </g>
+  </g>
+  <g id="plasma_conduit_anchors" inkscape:label="Orange conduits" style="display:none;fill:none;stroke:#ffb333;stroke-width:1.4;stroke-linecap:round">
+    <path id="math_ch1_to_sum_light" d="M 31 296.09982 L 60.125 321.5499" />
+    <path id="math_ch2_to_attenuverter" d="M 89 296.09982 C 120 296.09982 120 347 89 347" />
+    <path id="math_attenuverter_to_sum_light" d="M 89 347 L 60.125 321.5499" />
+    <path id="math_sum_light_to_output" d="M 60.125 321.5499 L 31 347" />
+    <path id="overtone_cv_to_attenuator" d="M 343 167 L 307 167" />
+    <path id="overtone_attenuator_to_knob" d="M 307 167 C 274 167 282 118.29045 324.16794 118.29045" />
+    <path id="multiply_cv_to_attenuator" d="M 435 167 L 399 167" />
+    <path id="multiply_attenuator_to_knob" d="M 399 167 C 366 167 374 118.29045 416.875 118.29045" />
+    <path id="fm_input_to_amount" d="M 249.47116 116.06381 L 208.74117 116.06381" />
+    <path id="pitch_input_to_knob" d="M 159.36874 118 C 159.36874 94 176 82 200.73179 62.001377" />
+    <path id="pitch_coarse_to_fine" d="M 200.73179 62.001377 L 249.47116 61.675953" />
+    <path id="phones_level_to_output" d="M 685.98608 75.734055 C 717 75.734055 717 122.79716 686.04749 122.79716" />
+  </g>
+  <g id="components" style="display:none" inkscape:label="Components (anchors)">
+    <circle id="PGM_A_PARAM" cx="32" cy="73.47776" r="9" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title9">PGM_A_PARAM: 18 px; parameters</title>
+    </circle>
+    <circle id="PGM_B_PARAM" cx="31.783333" cy="106.98138" r="9" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title10">PGM_B_PARAM: 18 px; parameters</title>
+    </circle>
+    <circle id="MATH_ATTENUVERTER_PARAM" cx="89" cy="347" r="12" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title11">MATH_ATTENUVERTER_PARAM: 24 px; parameters</title>
+    </circle>
+    <circle id="PITCH_PARAM" cx="200.73179" cy="62.001377" r="25" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title12">PITCH_PARAM: 50 px; parameters</title>
+    </circle>
+    <circle id="FINE_PARAM" cx="249.47116" cy="61.675953" r="12" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title13">FINE_PARAM: 24 px; parameters</title>
+    </circle>
+    <circle id="LIN_FM_AMOUNT_PARAM" cx="208.74117" cy="116.06381" r="12" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title14">LIN_FM_AMOUNT_PARAM: 24 px; parameters</title>
+    </circle>
+    <circle id="OVERTONE_PARAM" cx="324.16794" cy="118.29045" r="17" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title15">OVERTONE_PARAM: 34 px; parameters</title>
+    </circle>
+    <circle id="OVERTONE_CV_AMOUNT_PARAM" cx="307" cy="167" r="12" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title16">OVERTONE_CV_AMOUNT_PARAM: 24 px; parameters</title>
+    </circle>
+    <circle id="MULTIPLY_PARAM" cx="416.875" cy="118.29045" r="17" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title17">MULTIPLY_PARAM: 34 px; parameters</title>
+    </circle>
+    <circle id="MULTIPLY_CV_AMOUNT_PARAM" cx="399" cy="167" r="12" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title18">MULTIPLY_CV_AMOUNT_PARAM: 24 px; parameters</title>
+    </circle>
+    <circle id="SLOPE_CYCLE_PARAM" cx="389" cy="320" r="9" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title19">SLOPE_CYCLE_PARAM: 18 px; parameters</title>
+    </circle>
+    <circle id="SLOPE_RISE_PARAM" cx="169" cy="236.14301" r="17" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title20">SLOPE_RISE_PARAM: 34 px; parameters</title>
+    </circle>
+    <circle id="SLOPE_FALL_PARAM" cx="339" cy="236.14301" r="17" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title21">SLOPE_FALL_PARAM: 34 px; parameters</title>
+    </circle>
+    <circle id="SLOPE_RESPONSE_PARAM" cx="339" cy="304.42264" r="17" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title22">SLOPE_RESPONSE_PARAM: 34 px; parameters</title>
+    </circle>
+    <circle id="CONTOUR_ONSET_PARAM" cx="546.34491" cy="320.70752" r="17" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title23">CONTOUR_ONSET_PARAM: 34 px; parameters</title>
+    </circle>
+    <circle id="CONTOUR_SUSTAIN_PARAM" cx="641.43274" cy="320.84219" r="17" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title24">CONTOUR_SUSTAIN_PARAM: 34 px; parameters</title>
+    </circle>
+    <circle id="CONTOUR_DECAY_PARAM" cx="593.88885" cy="320.12686" r="17" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title25">CONTOUR_DECAY_PARAM: 34 px; parameters</title>
+    </circle>
+    <circle id="CONTOUR_RESPONSE_PARAM" cx="688.97668" cy="320.84219" r="17" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title26">CONTOUR_RESPONSE_PARAM: 34 px; parameters</title>
+    </circle>
+    <circle id="BALANCE_FUNDAMENTAL_LIGHT" cx="481.59509" cy="49.262775" r="4.8000002" fill="#be69ff">
+      <title id="title2">Balance fundamental share</title>
+    </circle>
+    <circle id="BALANCE_OVERTONE_LIGHT" cx="559.03522" cy="49.262775" r="4.8000002" fill="#2af6ff">
+      <title id="title3">Balance overtone share</title>
+    </circle>
+    <circle id="BALANCE_PARAM" cx="520.31519" cy="49.262775" r="17" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title27">BALANCE_PARAM: 34 px; parameters</title>
+    </circle>
+    <circle id="DYNAMICS_PARAM" cx="625.25928" cy="69" r="36.5" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title28">DYNAMICS_PARAM: 73 px; parameters</title>
+    </circle>
+    <circle id="LINE_LEVEL_PARAM" cx="685.98608" cy="75.734055" r="12" fill="#e8b85b" fill-opacity="0.55" stroke="#e8b85b" stroke-width="0.8">
+      <title id="title29">LINE_LEVEL_PARAM: 24 px; parameters</title>
+    </circle>
+    <circle id="TEMPO_INPUT" cx="32" cy="190.4935" r="12.25" fill="#ae8ee8" fill-opacity="0.55" stroke="#ae8ee8" stroke-width="0.8">
+      <title id="title31">TEMPO_INPUT: 24.5 px; inputs</title>
+    </circle>
+    <circle id="MATH_CH1_INPUT" cx="31" cy="296.09982" r="12.25" fill="#ae8ee8" fill-opacity="0.55" stroke="#ae8ee8" stroke-width="0.8">
+      <title id="title32">MATH_CH1_INPUT: 24.5 px; inputs</title>
+    </circle>
+    <circle id="MATH_CH2_INPUT" cx="89" cy="296.09982" r="12.25" fill="#ae8ee8" fill-opacity="0.55" stroke="#ae8ee8" stroke-width="0.8">
+      <title id="title33">MATH_CH2_INPUT: 24.5 px; inputs</title>
+    </circle>
+    <circle id="PITCH_INPUT" cx="159.36874" cy="118" r="12.25" fill="#ae8ee8" fill-opacity="0.55" stroke="#ae8ee8" stroke-width="0.8">
+      <title id="title34">PITCH_INPUT: 24.5 px; inputs</title>
+    </circle>
+    <circle id="LIN_FM_INPUT" cx="249.47116" cy="116.06381" r="12.25" fill="#ae8ee8" fill-opacity="0.55" stroke="#ae8ee8" stroke-width="0.8">
+      <title id="title35">LIN_FM_INPUT: 24.5 px; inputs</title>
+    </circle>
+    <circle id="OVERTONE_CV_INPUT" cx="343" cy="167" r="12.25" fill="#ae8ee8" fill-opacity="0.55" stroke="#ae8ee8" stroke-width="0.8">
+      <title id="title36">OVERTONE_CV_INPUT: 24.5 px; inputs</title>
+    </circle>
+    <circle id="MULTIPLY_CV_INPUT" cx="435" cy="167" r="12.25" fill="#ae8ee8" fill-opacity="0.55" stroke="#ae8ee8" stroke-width="0.8">
+      <title id="title37">MULTIPLY_CV_INPUT: 24.5 px; inputs</title>
+    </circle>
+    <circle id="SLOPE_TIME_INPUT" cx="190.57697" cy="320" r="12.25" fill="#ae8ee8" fill-opacity="0.55" stroke="#ae8ee8" stroke-width="0.8">
+      <title id="title38">SLOPE_TIME_INPUT: 24.5 px; inputs</title>
+    </circle>
+    <circle id="SLOPE_TRIGGER_INPUT" cx="151" cy="320" r="12.25" fill="#ae8ee8" fill-opacity="0.55" stroke="#ae8ee8" stroke-width="0.8">
+      <title id="title39">SLOPE_TRIGGER_INPUT: 24.5 px; inputs</title>
+    </circle>
+    <circle id="CONTOUR_DECAY_INPUT" cx="497.57697" cy="322.65689" r="12.25" fill="#ae8ee8" fill-opacity="0.55" stroke="#ae8ee8" stroke-width="0.8">
+      <title id="title40">CONTOUR_DECAY_INPUT: 24.5 px; inputs</title>
+    </circle>
+    <circle id="CONTOUR_GATE_INPUT" cx="458" cy="322.65689" r="12.25" fill="#ae8ee8" fill-opacity="0.55" stroke="#ae8ee8" stroke-width="0.8">
+      <title id="title41">CONTOUR_GATE_INPUT: 24.5 px; inputs</title>
+    </circle>
+    <circle id="BALANCE_EXT_INPUT" cx="481.59509" cy="99.620476" r="12.25" fill="#ae8ee8" fill-opacity="0.55" stroke="#ae8ee8" stroke-width="0.8">
+      <title id="title42">BALANCE_EXT_INPUT: 24.5 px; inputs</title>
+    </circle>
+    <circle id="BALANCE_CV_INPUT" cx="559.03522" cy="99.620476" r="12.25" fill="#ae8ee8" fill-opacity="0.55" stroke="#ae8ee8" stroke-width="0.8">
+      <title id="title43">BALANCE_CV_INPUT: 24.5 px; inputs</title>
+    </circle>
+    <circle id="DYNAMICS_CV_INPUT" cx="625.25928" cy="150.52373" r="12.25" fill="#ae8ee8" fill-opacity="0.55" stroke="#ae8ee8" stroke-width="0.8">
+      <title id="title44">DYNAMICS_CV_INPUT: 24.5 px; inputs</title>
+    </circle>
+    <circle id="MIDI_B_CV_OUTPUT" cx="88" cy="187.9935" r="12.25" fill="#58d4db" fill-opacity="0.55" stroke="#58d4db" stroke-width="0.8">
+      <title id="title45">MIDI_B_CV_OUTPUT: 24.5 px; outputs</title>
+    </circle>
+    <circle id="MIDI_B_GATE_OUTPUT" cx="88" cy="148.9935" r="12.25" fill="#58d4db" fill-opacity="0.55" stroke="#58d4db" stroke-width="0.8">
+      <title id="title46">MIDI_B_GATE_OUTPUT: 24.5 px; outputs</title>
+    </circle>
+    <circle id="CLOCK_OUTPUT" cx="31.816671" cy="148.9935" r="12.25" fill="#58d4db" fill-opacity="0.55" stroke="#58d4db" stroke-width="0.8">
+      <title id="title47">CLOCK_OUTPUT: 24.5 px; outputs</title>
+    </circle>
+    <circle id="RANDOM_OUTPUT" cx="102.42854" cy="235.7569" r="12.25" fill="#58d4db" fill-opacity="0.55" stroke="#58d4db" stroke-width="0.8">
+      <title id="title48">RANDOM_OUTPUT: 24.5 px; outputs</title>
+    </circle>
+    <circle id="MATH_SUM1_OUTPUT" cx="31" cy="347" r="12.25" fill="#58d4db" fill-opacity="0.55" stroke="#58d4db" stroke-width="0.8">
+      <title id="title49">MATH_SUM1_OUTPUT: 24.5 px; outputs</title>
+    </circle>
+    <circle id="TRIANGLE_OUTPUT" cx="208.42464" cy="165.75237" r="12.25" fill="#58d4db" fill-opacity="0.55" stroke="#58d4db" stroke-width="0.8">
+      <title id="title51">TRIANGLE_OUTPUT: 24.5 px; outputs</title>
+    </circle>
+    <circle id="SQUARE_OUTPUT" cx="249.47116" cy="165.75237" r="12.25" fill="#58d4db" fill-opacity="0.55" stroke="#58d4db" stroke-width="0.8">
+      <title id="title52">SQUARE_OUTPUT: 24.5 px; outputs</title>
+    </circle>
+    <circle id="SLOPE_EOC_OUTPUT" cx="389" cy="273.47522" r="12.25" fill="#58d4db" fill-opacity="0.55" stroke="#58d4db" stroke-width="0.8">
+      <title id="title53">SLOPE_EOC_OUTPUT: 24.5 px; outputs</title>
+    </circle>
+    <circle id="SLOPE_OUTPUT" cx="389" cy="224.96806" r="12.25" fill="#58d4db" fill-opacity="0.55" stroke="#58d4db" stroke-width="0.8">
+      <title id="title54">SLOPE_OUTPUT: 24.5 px; outputs</title>
+    </circle>
+    <circle id="CONTOUR_EON_OUTPUT" cx="674.56097" cy="264.7218" r="12.25" fill="#58d4db" fill-opacity="0.55" stroke="#58d4db" stroke-width="0.8">
+      <title id="title55">CONTOUR_EON_OUTPUT: 24.5 px; outputs</title>
+    </circle>
+    <circle id="CONTOUR_OUTPUT" cx="674.56097" cy="222.21797" r="12.25" fill="#58d4db" fill-opacity="0.55" stroke="#58d4db" stroke-width="0.8">
+      <title id="title56">CONTOUR_OUTPUT: 24.5 px; outputs</title>
+    </circle>
+    <circle id="LINE_OUTPUT" cx="686.04749" cy="122.79716" r="12.25" fill="#58d4db" fill-opacity="0.55" stroke="#58d4db" stroke-width="0.8">
+      <title id="title57">LINE_OUTPUT: 24.5 px; outputs</title>
+    </circle>
+    <circle id="DYNAMICS_OUTPUT" cx="685.81525" cy="170.11026" r="12.25" fill="#58d4db" fill-opacity="0.55" stroke="#58d4db" stroke-width="0.8">
+      <title id="title58">DYNAMICS_OUTPUT: 24.5 px; outputs</title>
+    </circle>
+    <circle id="MIDI_A_LIGHT" cx="88" cy="73.47776" r="2" fill="#94e67b" fill-opacity="0.55" stroke="#94e67b" stroke-width="0.8">
+      <title id="title59">MIDI_A_LIGHT: 4 px; light_sites</title>
+    </circle>
+    <circle id="MIDI_B_LIGHT" cx="88" cy="106.89806" r="2" fill="#94e67b" fill-opacity="0.55" stroke="#94e67b" stroke-width="0.8">
+      <title id="title60">MIDI_B_LIGHT: 4 px; light_sites</title>
+    </circle>
+    <circle id="TEMPO_LIGHT" cx="52.36063" cy="148.9935" r="2" fill="#94e67b" fill-opacity="0.55" stroke="#94e67b" stroke-width="0.8">
+      <title id="title61">TEMPO_LIGHT: 4 px; light_sites</title>
+    </circle>
+    <circle id="MATH_RED_LIGHT" cx="60.125" cy="321.5499" r="2.5" fill="#94e67b" fill-opacity="0.55" stroke="#94e67b" stroke-width="0.8">
+      <title id="title62">MATH_RED_LIGHT: bipolar aperture; negative purple / positive cyan</title>
+    </circle>
+    <circle id="MULTIPLY_LIGHT" cx="438.7861" cy="118.29045" r="2" fill="#94e67b" fill-opacity="0.55" stroke="#94e67b" stroke-width="0.8">
+      <title id="title64">MULTIPLY_LIGHT: 4 px; light_sites</title>
+    </circle>
+    <circle id="SLOPE_LIGHT" cx="410.24091" cy="224.96806" r="2" fill="#94e67b" fill-opacity="0.55" stroke="#94e67b" stroke-width="0.8">
+      <title id="title65">SLOPE_LIGHT: 4 px; light_sites</title>
+    </circle>
+    <circle id="SLOPE_EOC_LIGHT" cx="409.5441" cy="273.47522" r="2" fill="#94e67b" fill-opacity="0.55" stroke="#94e67b" stroke-width="0.8">
+      <title id="title66">SLOPE_EOC_LIGHT: 4 px; light_sites</title>
+    </circle>
+    <circle id="CONTOUR_LIGHT" cx="695.39612" cy="222.21797" r="2" fill="#94e67b" fill-opacity="0.55" stroke="#94e67b" stroke-width="0.8">
+      <title id="title67">CONTOUR_LIGHT: 4 px; light_sites</title>
+    </circle>
+    <circle id="CONTOUR_EON_LIGHT" cx="695.39612" cy="264.7218" r="2" fill="#94e67b" fill-opacity="0.55" stroke="#94e67b" stroke-width="0.8">
+      <title id="title68">CONTOUR_EON_LIGHT: 4 px; light_sites</title>
+    </circle>
+    <circle id="OVERLOAD_LIGHT" cx="685.63037" cy="39.107483" r="2" fill="#94e67b" fill-opacity="0.55" stroke="#94e67b" stroke-width="0.8">
+      <title id="title70">OVERLOAD_LIGHT: 4 px; light_sites</title>
+    </circle>
+    <circle id="PGM_A_LIGHT" cx="32" cy="73.47776" r="4" fill="#94e67b" fill-opacity="0.55" stroke="#94e67b" stroke-width="0.8">
+      <title id="title71">PGM_A_LIGHT: 8 px; light_sites</title>
+    </circle>
+    <circle id="PGM_B_LIGHT" cx="31.783333" cy="106.98138" r="4" fill="#94e67b" fill-opacity="0.55" stroke="#94e67b" stroke-width="0.8">
+      <title id="title72">PGM_B_LIGHT: 8 px; light_sites</title>
+    </circle>
+    <circle id="SLOPE_CYCLE_LIGHT" cx="389" cy="320" r="4" fill="#94e67b" fill-opacity="0.55" stroke="#94e67b" stroke-width="0.8">
+      <title id="title73">SLOPE_CYCLE_LIGHT: 8 px; light_sites</title>
+    </circle>
+    <rect id="OSC_FREQUENCY" x="127.36874" y="144.25" width="64" height="12" style="display:inline;fill:none;fill-opacity:0.75" />
+    <rect id="SLOPE_RISE_TIME" x="143" y="268" width="52" height="12" style="display:none" />
+    <rect id="SLOPE_FALL_TIME" x="313" y="268" width="52" height="12" style="display:none" />
+    <rect id="SLOPE_CYCLE_TIME" x="196.70883" y="297" width="114.58234" height="28" style="display:none" />
+    <rect id="RANDOM_VIEW" x="5.1203828" y="218.76352" width="76.529922" height="40.156803" rx="2.2250061" fill="#5285a9" fill-opacity="0.35" stroke="#70c6eb" stroke-width="1.22492" style="display:inline">
+      <title id="title74">RANDOM_VIEW: 1.5 s output history</title>
+    </rect>
+    <rect id="BALANCE_BAR" x="467.18179" y="73.306419" width="106.26673" height="7.8868113" fill="#5285a9" fill-opacity="0.35" stroke="none" style="stroke-width:1.06135" />
+    <rect id="BALANCE_VIEW" x="467.18179" y="126" width="106.26673" height="64" rx="2.1687088" fill="#5285a9" fill-opacity="0.35" stroke="none" style="stroke-width:1.04132">
+      <title id="balance_view_title">BALANCE_VIEW: live pre-Dynamics mix</title>
+    </rect>
+    <rect id="TIMBRE_VIEW" x="284.04944" y="22.048443" width="169.90115" height="62.825371" rx="1.998837" fill="#5285a9" fill-opacity="0.35" stroke="#70c6eb" stroke-width="1.09884" style="display:inline;stroke:none">
+      <title id="title75">TIMBRE_VIEW</title>
+    </rect>
+    <rect id="SLOPE_VIEW" x="196.70883" y="224.209" width="114.58234" height="68.580376" rx="1.9927365" fill="#5285a9" fill-opacity="0.35" stroke="#70c6eb" stroke-width="1.41765" style="display:inline;stroke:none">
+      <title id="title76">SLOPE_VIEW</title>
+    </rect>
+    <rect id="CONTOUR_TIMING" x="430" y="235" width="56" height="48" style="display:none" />
+    <rect id="CONTOUR_VIEW" x="492.27463" y="224.175" width="150.89174" height="68.647346" rx="2.2354341" fill="#5285a9" fill-opacity="0.35" stroke="#70c6eb" stroke-width="1.38499" style="display:inline;stroke:none">
+      <title id="title77">CONTOUR_VIEW</title>
+    </rect>
+    <rect id="MIDI_IN_TRANSPORT" x="3.5875185" y="38.425289" width="117.32034" height="17.061192" rx="2.2535207" fill="#5285a9" fill-opacity="0.35" stroke="#70c6eb" stroke-width="1.05924">
+      <title id="title78">MIDI_IN_TRANSPORT</title>
+    </rect>
+  </g>
+  <g id="branding_components" style="display:none">
+    <rect id="BRANDING_WAVE_LEFT_RASTER" x="274.65384" y="364.88751" width="38.585079" height="15.112501" />
+    <rect id="BRANDING_WAVE_RIGHT_RASTER" x="406.76202" y="364.88751" width="38.585079" height="15.112501" />
+    <rect id="BRANDING_LEVIATHAN_LOGO_RASTER" x="311.69336" y="353.22153" width="96.612198" height="36.143326" />
+  </g>
+  <g id="normalled_conduit_anchors" inkscape:label="Normalled connections" style="display:none">
+    <path id="NORMAL_CONTOUR_TO_DYNAMICS" d="M 674.56097,222.21797 L 625.25928,150.52373" fill="none" stroke="#40d9ff" stroke-width="2" style="display:inline" />
+    <path id="NORMAL_MIDI_A_TO_PITCH_INPUT" d="M 88,70.47776 H 136 V 118 H 147.11874" fill="none" stroke="#40d9ff" stroke-width="2" style="display:inline" />
+    <path id="NORMAL_MIDI_A_TO_GATE" d="M 88,76.47776 H 124 V 350 H 430.65689 L 458,322.65689" fill="none" stroke="#40d9ff" stroke-width="2" style="display:inline" />
+    <path id="NORMAL_SLOPE_TO_MULTIPLY" d="M 389,224.96806 L 435,167" fill="none" stroke="#40d9ff" stroke-width="2" style="display:inline" />
+  </g>
+</svg>
