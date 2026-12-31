@@ -1,0 +1,73 @@
+.voice-head,.voice-strip,.voice-options { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
+.voice-head,.voice-strip { justify-content:space-between; margin-bottom:14px }
+.voice-head strong { font-size:1.25rem }
+#timbre-demo .demo-actions { margin:0 0 16px }
+.voice-scroll { overflow:auto; border:1px solid #415063; border-radius:9px; background:#080d16; margin-bottom:10px }
+#voice-svg {
+  display:block; min-width:720px; width:100%; user-select:none;
+  /* Match Rack's 20% black shade beneath the labels and controls. */
+  background:linear-gradient(#0003,#0003), #062830 url("background-dark-bathyal.jpg") center / 100% 100% no-repeat;
+}
+#voice-svg text { font:8px ui-monospace,monospace; fill:#a6e9ed; text-anchor:middle; dominant-baseline:central; pointer-events:none }
+#voice-svg .inlay, #voice-svg .dial { filter:drop-shadow(.6px 1.2px 1.3px #000b) }
+#voice-svg :is(.dial,.jack) > :not(.hit) { pointer-events:none }
+#voice-svg .knob { cursor:ns-resize; touch-action:none }
+#voice-svg [role=button] { cursor:pointer; touch-action:manipulation }
+#voice-svg [tabindex]:focus { outline:none }
+#voice-svg [tabindex]:focus-visible > .hit { stroke:#70eaff; stroke-width:2 }
+#voice-svg [tabindex]:hover { filter:brightness(1.35) }
+#voice-svg .jack[role=button] { cursor:grab; touch-action:none }
+#voice-svg .jack.selected { filter:drop-shadow(0 0 4px #ffce78) }
+#voice-svg .jack.selected .hit { stroke:#fff4cd; stroke-width:1.8 }
+#voice-svg .jack.incompatible { opacity:.32 }
+#voice-svg .jack.dragging { cursor:grabbing }
+#voice-svg .tube { stroke-dasharray:var(--cut) 0 720 0 }
+#voice-svg .broken .tube { stroke-dasharray:calc(var(--cut) - 8px) 16 720 0 }
+#voice-svg .broken .flow { opacity:.13 }
+#voice-svg .ferrule { opacity:0 }
+#voice-svg .broken .ferrule { opacity:1; transform:translateX(var(--shift)) }
+@media (prefers-reduced-motion:no-preference) {
+  #voice-svg .tube { transition:stroke-dasharray .28s ease-in-out }
+  #voice-svg .flow, #voice-svg .ferrule { transition:opacity .28s, transform .28s ease-in-out }
+}
+#voice-readout { font: .86rem ui-monospace,monospace; color:var(--gold) }
+.voice-strip button { font-size:.76rem; padding:6px 12px }
+.voice-options { gap:12px 20px }
+.voice-options label { font-size:.8rem; color:var(--muted) }
+.voice-options select, #clock-bpm { display:block; margin-top:4px; background:var(--panel2); border:1px solid #374861; border-radius:6px; padding:6px; color:var(--ink) }
+#external-clock { font-size:.8rem; color:var(--gold) }
+#demo-phrase { margin-top:18px }
+#voice-view { margin-bottom:18px }
+@media (max-width:800px) { .voice-strip output { font-size:.78rem } }
+
+#timbre-demo { padding:clamp(14px,3vw,26px); margin:24px 0; background:var(--panel); border:1px solid var(--line); border-radius:14px }
+.demo-actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:12px }
+.demo-actions button:first-child { background:var(--cyan); color:var(--deep); font-weight:bold; min-width:7em }
+.demo-actions select, #demo-bpm { font:inherit; color:var(--ink); background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:6px }
+#demo-bpm { width:5em }
+#clock-bpm { width:6em }
+.key-tools { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:9px; font-size:.83rem; color:var(--muted) }
+.key-tools button { padding:5px 11px }
+.key-tools button:disabled { opacity:.4; cursor:default }
+#keys-note { font: .85rem ui-monospace,monospace; color:#91eddf; margin-right:auto }
+.keys-scroll { overflow:auto; margin-bottom:16px }
+#keys-piano { position:relative; display:flex; height:94px; min-width:570px; padding:0; background:#030a10; user-select:none }
+#keys-piano button {
+  flex:1; min-width:0; border:1px solid #0a1924; border-radius:2px 2px 5px 5px;
+  padding:0 0 8px; display:flex; align-items:flex-end; justify-content:center; touch-action:none;
+  color:#173348; font:600 .8rem ui-monospace,monospace;
+  background:linear-gradient(#adc7cf,#effaf9 25%,#d7ebe9); box-shadow:inset 0 -4px #77959f;
+}
+#keys-piano .sharp {
+  position:absolute; top:0; width:calc(65% / 19); height:61%; transform:translateX(-50%);
+  background:linear-gradient(#07101a,#193046 88%,#08131c); color:#d3eeff;
+  box-shadow:inset 0 -4px #060e14,0 3px 4px #0008;
+}
+#keys-piano button[aria-pressed=true] { background:#78b9ff; box-shadow:inset 0 -3px #315982; color:#061e2c }
+#keys-piano button.current { background:#65d9c3; box-shadow:inset 0 -3px #11847f }
+#keys-piano button:focus-visible { outline:2px solid #e2ad4b; outline-offset:-3px }
+#keys-piano button:disabled { opacity:.45; cursor:default }
+#demo-phrase { position:relative; height:48px; margin:18px 0; background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 12.5%) }
+#demo-phrase span { position:absolute; height:5px; background:#788baa; border-radius:3px }
+#demo-phrase .active { background:var(--gold); box-shadow:0 0 8px #ebcc8055 }
+#timbre-demo small:not([hidden]) { display:block; color:var(--muted); margin-top:12px }

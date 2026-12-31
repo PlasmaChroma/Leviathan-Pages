@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Pelagic semi-modular synthesizer manual for Leviathan Pro in VCV Rack 2. Internal connections, modulation, MIDI, Dynamics models and patches.">
 <title>Pelagic User Manual - Leviathan Pro</title>
-<link rel="stylesheet" href="pelagic-panel.css">
-<script defer src="pelagic-panel.js"></script>
-<script defer src="pelagic-demo.js"></script>
+<link rel="stylesheet" href="demos/pelagic/demo.css">
+<script defer src="demos/pelagic/panel.js"></script>
+<script defer src="demos/pelagic/keys.js"></script>
+<script defer src="demos/pelagic/demo.js"></script>
 <style>
 :root {
   color-scheme: dark;
@@ -32,17 +33,6 @@ nav .demo-link { color:var(--cyan); font-weight:600 }
 nav .nav-actions { margin-top:24px; }
 button { border:1px solid rgba(28,204,217,.55); background:rgba(28,204,217,.1); color:var(--ink); padding:9px 12px; border-radius:999px; cursor:pointer; }
 main { min-width:0; }
-#timbre-demo { padding:clamp(14px,3vw,26px); margin:24px 0; background:var(--panel); border:1px solid var(--line); border-radius:14px }
-.demo-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:18px }
-.demo-controls output { float:right; font-variant-numeric:tabular-nums; color:var(--cyan) }
-.demo-controls input { display:block; width:100%; height:28px; margin:4px 0; accent-color:var(--cyan); cursor:pointer }
-.demo-actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:12px }
-.demo-actions button:first-child { background:var(--cyan); color:var(--deep); font-weight:bold; min-width:7em }
-.demo-actions select { font:inherit; color:var(--ink); background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:6px }
-#demo-phrase { position:relative; height:48px; margin:0 0 18px; background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 12.5%) }
-#demo-phrase span { position:absolute; height:5px; background:#788baa; border-radius:3px }
-#demo-phrase .active { background:var(--gold); box-shadow:0 0 8px #ebcc8055 }
-#timbre-demo small:not([hidden]) { display:block; color:var(--muted); margin-top:12px }
 .kicker,.eyebrow { color:var(--cyan); text-transform:uppercase; letter-spacing:.2em; font-size:.72rem; font-weight:800; }
 h1 { font-size:clamp(4rem,9vw,8.4rem); line-height:.84; letter-spacing:-.075em; margin:16px 0 28px; background:linear-gradient(100deg,#865cff 0%,#c9a8ff 27%,#f6f9ff 49%,#77eaff 72%,#1cccd9 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 10px 28px rgba(50,124,210,.14)); }
 
@@ -197,7 +187,7 @@ aside { border-left:3px solid var(--cyan); padding:14px 20px; background:#1cccd9
       </li>
       <li id="mix">
         <h3>Balance</h3>
-        <p>The percentages show the FUND and OVR shares. The gold waveform shows their <a href="#balance">combined signal</a> before Dynamics. Patch FUND to replace the triangle.</p>
+        <p>The percentages show the FUND and OVR shares. The waveform below them shows their <a href="#balance">combined signal</a> before Dynamics. Patch FUND to replace the triangle.</p>
       </li>
       <li id="line">
         <h3>Dynamics &amp; output</h3>
@@ -231,30 +221,58 @@ aside { border-left:3px solid var(--cyan); padding:14px 20px; background:#1cccd9
     <div class="demo-actions">
       <button type="button" id="demo-play" disabled>Play</button>
       <select id="demo-mode" aria-label="Playback mode">
-        <option value="loop">Melody · 100 BPM</option>
-        <option value="tone">Steady tone</option>
+        <option value="loop">Original melody</option>
+        <option value="dub">Minimal dub</option>
+        <option value="trance">Trance arpeggio</option>
+        <option value="keys">Keys</option>
       </select>
       <select id="demo-octave" aria-label="Melody octave">
         <option value="0.5" selected>Default octave</option>
         <option value="1">+1 octave</option>
         <option value="0.25">−1 octave</option>
       </select>
+      <label>Melody BPM <input type="number" id="demo-bpm" min="40" max="240" value="100"></label>
+      <button type="button" id="demo-export" title="Download the current Pelagic settings as JSON" disabled>Export settings</button>
       <button type="button" id="demo-reset" disabled>Reset patch</button>
       <span role="status"></span>
     </div>
     <div id="voice-view" hidden>
+      <div id="demo-keys" hidden>
+        <div class="key-tools">
+          <button type="button" id="keys-down" aria-label="Octave down" title="Backtick">− Oct</button>
+          <button type="button" id="keys-up" aria-label="Octave up" title="1">+ Oct</button>
+          <output id="keys-note"></output>
+          <span>Play with Z or Q, or tap a key.</span>
+        </div>
+        <div class="keys-scroll">
+          <div id="keys-piano" role="group" aria-label="Pelagic piano keyboard"></div>
+        </div>
+      </div>
       <div class="voice-scroll">
         <svg id="voice-svg" viewBox="0 0 720 380" role="group" aria-label="Pelagic voice controls and patch ports">
           <defs>
-            <radialGradient id="knob-face" cx=".36" cy=".26" r=".78">
-              <stop stop-color="#435167"/><stop offset=".55" stop-color="#212b3b"/><stop offset="1" stop-color="#090e17"/>
+            <radialGradient id="socket">
+              <stop offset=".5" stop-color="#000407"/><stop offset=".8" stop-color="#101517"/><stop offset="1" stop-color="#020405"/>
             </radialGradient>
-            <linearGradient id="rim" x2=".25" y2="1">
-              <stop stop-color="#e0ecf2"/><stop offset=".36" stop-color="#536477"/><stop offset=".65" stop-color="#202c3d"/><stop offset="1" stop-color="#8194a7"/>
+            <linearGradient id="glass-edge" x2=".15" y2="1">
+              <stop stop-color="#a9eeea"/><stop offset=".5" stop-color="#46858d"/><stop offset="1" stop-color="#10333b"/>
             </linearGradient>
+            <linearGradient id="output-bay" x2=".15" y2="1">
+              <stop stop-color="#228e83"/><stop offset=".28" stop-color="#0b7167"/><stop offset="1" stop-color="#043c3d"/>
+            </linearGradient>
+            <linearGradient id="input-bay" x2=".15" y2="1">
+              <stop stop-color="#427aa0"/><stop offset=".28" stop-color="#305c80"/><stop offset="1" stop-color="#193453"/>
+            </linearGradient>
+            <linearGradient id="scope-glass" x2="0" y2="1">
+              <stop stop-color="#0a282e"/><stop offset="1" stop-color="#031317"/>
+            </linearGradient>
+            <pattern id="scope-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+              <path d="M4 0V16M8 0V16M12 0V16M0 4H16M0 8H16M0 12H16" stroke="#1cccd9" stroke-opacity=".118" stroke-width=".38"/>
+              <path d="M.5 16V.5H16" fill="none" stroke="#728dff" stroke-opacity=".18" stroke-width=".55"/>
+            </pattern>
           </defs>
           <g id="voice-wiring"></g>
-          <image href="img/pelagic-labels.svg" width="720" height="380"/>
+          <image href="demos/pelagic/labels.svg" width="720" height="380"/>
         </svg>
       </div>
       <div class="voice-strip">
@@ -264,18 +282,21 @@ aside { border-left:3px solid var(--cyan); padding:14px 20px; background:#1cccd9
       <div class="voice-options">
         <label>Dynamics <select id="voice-model"><option value="4">OTA</option><option value="1">Vactrol Combo</option><option value="2">Vactrol Lowpass</option><option value="3">Vactrol VCA</option><option value="0">Clean</option></select></label>
         <label>Listen <select id="voice-monitor"><option value="13">Line</option><option value="12">Phones</option><option value="6">Triangle</option><option value="7">Square</option></select></label>
-        <label>Quality <select id="voice-quality"><option value="1">Balanced</option><option value="0">High</option><option value="2">Economy</option><option value="3">Potato</option></select></label>
+        <label>Quality <select id="voice-quality"><option value="0">High</option><option value="1">Balanced</option><option value="2">Economy</option><option value="3">Potato</option></select></label>
         <label>Retrigger <select id="voice-retrigger"><option value="1">Analog</option><option value="0">Digital</option></select></label>
+        <label>Clock BPM <input type="number" id="clock-bpm" min="10" max="600" step="any" value="100"></label>
+        <span id="external-clock" hidden>External clock · TEMPO</span>
       </div>
-      <small>Drag a cable between a cyan output and a purple input in either direction. Drag a plug to move it, or drop it on empty space to unplug. Ctrl-drag to stack a new cable. Shift-click removes the top plug. Esc cancels.</small>
-      <small>Drag knobs vertically, hold Shift for fine adjustments, or double-click to reset. You can also tap two jacks to patch.</small>
-      <small>Try Slope ENV OUT → Overtone CV and turn up the small Overtone amount. Melody triggers Slope and gates Contour. For a repeating sweep on a held tone, turn on Cycle. The dimmed MIDI, clock and random controls require the separate controller.</small>
+      <div id="demo-phrase" aria-hidden="true"></div>
+      <small>Each mode keeps its own patch, tempo and octave until you reload the page. Reset patch restores the current mode’s defaults.</small>
+      <small>Keys starts with the original demo patch and no cables. Hold Z for a steady note at MIDI 60 or Q for MIDI 72. Use the backtick key to move down an octave and 1 to move up. The last note you press takes priority. Release it to return to a held note.</small>
+      <small>Drag a cable between a cyan output and a purple input in either direction. Patching a normalled input opens a gap in its blue line. Drag a plug to move it, or drop it on empty space to unplug. Ctrl-drag to stack a new cable. Shift-click removes the top plug. Esc cancels.</small>
+      <small>Drag knobs vertically and hold Shift for fine adjustments. Double-click a knob or focus it and press Enter to restore its Rack default. You can also tap two jacks to patch.</small>
+      <small>Try Slope ENV OUT → Overtone CV and turn up the small Overtone amount. Melody triggers Slope and gates Contour. For a repeating sweep on a held tone, turn on Cycle.</small>
+      <small>Press TAP TEMPO twice or set Clock BPM (10–600) independently of Melody BPM. At 120 BPM, CLOCK rises every half second and RAND picks a new 0–10 V value on each rise. Patch pulses into TEMPO to take over both outputs. Unplug to resume the internal clock. Try CLOCK → Slope TRIG and RAND → Multiply CV.</small>
+      <small>The MIDI lights flash with notes from the melodies and keyboard. MIDI B sends note velocity as CV and the note gate. No MIDI device is needed.</small>
     </div>
-    <div class="demo-controls">
-      <label hidden>Pitch <output for="demo-pitch"></output><input id="demo-pitch" type="range" min="33" max="69" value="45" step="1"></label>
-    </div>
-    <div id="demo-phrase" aria-hidden="true"></div>
-    <small id="demo-engine">Press Play to load PelagicVoice · 2.8 MB</small>
+    <small id="demo-engine">PelagicVoice · WebAssembly</small>
   </div>
   <p><strong>OVERTONE CV</strong> has a unipolar depth control. Start fully counterclockwise and turn up to pass more CV. For inversion, run the signal through Voltage Math CH2. <strong>MULTIPLY CV</strong> has a bipolar control. Noon gives zero modulation, clockwise adds CV and counterclockwise inverts it.</p>
   <p>The upper trace previews one cycle at the current settings, including CV. It scales the shape to fit, so use it to compare folds. Fast modulation can change between display updates.</p>
@@ -284,7 +305,7 @@ aside { border-left:3px solid var(--cyan); padding:14px 20px; background:#1cccd9
   <p>LIN FM is AC-coupled. Use 1V/OCT for a steady offset. With a 100 Hz sine at 1 V peak, the frequency swings about ±15% at noon and ±59% at full FM. The Hz readout follows the carrier before FM, even when deep modulation shifts the pitch you hear.</p>
   <p>The triangle and square outputs run continuously. The square swings from roughly −3 V to +5.5 V. Its asymmetry can shift the average setting when you patch it back into a CV input.</p>
   <h3 id="balance">Balance</h3>
-  <p>The gold trace shows the actual mix before Dynamics. Turn toward FUND to bring back the triangle or the signal at FUND. With Balance CV patched, the knob sets how strongly the voltage moves the mix toward OVR. Even a cable carrying 0 V can change the blend. Check the FUND and OVR readouts after patching.</p>
+  <p>The Balance trace shows the actual mix before Dynamics. Turn toward FUND to bring back the triangle or the signal at FUND. With Balance CV patched, the knob sets how strongly the voltage moves the mix toward OVR. Even a cable carrying 0 V can change the blend. Check the FUND and OVR readouts after patching.</p>
   <p>If both traces move but LINE is silent, check Dynamics CV and Contour GATE. Both displays sit upstream of the final gate.</p>
 </section>
 <section id="routing">

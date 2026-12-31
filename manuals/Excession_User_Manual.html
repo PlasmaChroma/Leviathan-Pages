@@ -58,6 +58,13 @@ figure { margin:0; max-width:550px; justify-self:center }
 .panel a:hover,.panel a:focus-visible { outline:2px solid var(--gold); outline-offset:-2px; background:#ebcc801f }
 figcaption { text-align:center }
 section { padding-block:48px }
+#cv { display:grid; grid-template-columns:clamp(60px,7vw,72px) minmax(0,1fr); gap:clamp(16px,4vw,52px); align-items:center }
+.cv-panel img { display:block; width:100%; height:auto; filter:drop-shadow(0 12px 16px #0008) }
+#cv p:last-child { margin-bottom:0 }
+@media(max-width:540px) {
+  #cv { align-items:start }
+  #cv h2 { font-size:clamp(1.5rem,7vw,2rem) }
+}
 @media(max-width:1100px) {
   .layout { display:block }
   nav { position:static; height:auto; padding:16px 22px; border-bottom:1px solid var(--line) }
@@ -92,8 +99,8 @@ section { padding-block:48px }
   figure { width:65%; margin:auto }
 }
 </style>
-<link rel="stylesheet" href="demos/excession/demo.css?v=6">
-<script type="module" src="demos/excession/demo.js?v=9"></script>
+<link rel="stylesheet" href="demos/excession/demo.css?v=9">
+<script type="module" src="demos/excession/demo.js?v=13"></script>
 </head>
 <body>
 <div class="layout">
@@ -166,6 +173,35 @@ section { padding-block:48px }
       <noscript>Enable JavaScript to use the interactive demo.</noscript>
     </div>
   </div>
+  <details class="ex-credits">
+    <summary>Sample credits</summary>
+    <p>Thanks to the musicians who shared these recordings on Freesound under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>.</p>
+    <div class="ex-sources">
+      <div>
+        <h3>Guitar</h3>
+        <ul>
+          <li><a href="https://freesound.org/people/mil_dew/sounds/613906/" target="_blank" rel="noopener">Strat DI</a> · mil_dew</li>
+          <li><a href="https://freesound.org/people/dxe10/sounds/813537/" target="_blank" rel="noopener">Ska rhythm</a> · dxe10</li>
+          <li><a href="https://freesound.org/people/loudernoises/sounds/453384/" target="_blank" rel="noopener">P90 arpeggio</a> · loudernoises</li>
+          <li><a href="https://freesound.org/people/josefpres/sounds/721687/" target="_blank" rel="noopener">Slow picking</a> · josefpres</li>
+          <li><a href="https://freesound.org/people/josefpres/sounds/697993/" target="_blank" rel="noopener">Bright picking</a> · josefpres</li>
+          <li><a href="https://freesound.org/people/loudernoises/sounds/452847/" target="_blank" rel="noopener">P90 sustain</a> · loudernoises</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Bass</h3>
+        <ul>
+          <li><a href="https://freesound.org/people/oceansonmars/sounds/716623/" target="_blank" rel="noopener">P-Bass</a> · oceansonmars</li>
+          <li>Fretless · original sequence using notes by mrforfs · <a href="https://freesound.org/people/mrforfs/sounds/412144/" target="_blank" rel="noopener">E</a>, <a href="https://freesound.org/people/mrforfs/sounds/412133/" target="_blank" rel="noopener">A</a>, <a href="https://freesound.org/people/mrforfs/sounds/412137/" target="_blank" rel="noopener">G</a></li>
+          <li><a href="https://freesound.org/people/josefpres/sounds/721684/" target="_blank" rel="noopener">Slow bass</a> · josefpres</li>
+          <li><a href="https://freesound.org/people/Sadiquecat/sounds/734950/" target="_blank" rel="noopener">Direct bass</a> · Sadiquecat</li>
+          <li><a href="https://freesound.org/people/GRD-music-/sounds/413890/" target="_blank" rel="noopener">Slap bass</a> · GRD-music-</li>
+          <li><a href="https://freesound.org/people/josefpres/sounds/483130/" target="_blank" rel="noopener">Electric bass</a> · josefpres</li>
+          <li><a href="https://freesound.org/people/GRD-music-/sounds/412838/" target="_blank" rel="noopener">C minor groove</a> · GRD-music-</li>
+        </ul>
+      </div>
+    </div>
+  </details>
 </section>
 
 <section id="amp">
@@ -229,11 +265,16 @@ section { padding-block:48px }
 </section>
 
 <section id="cv">
-  <p class="eyebrow">Optional Rack expander · 4 HP</p>
-  <h2>Excession CV</h2>
-  <p>Place <strong>Excession CV</strong> immediately to the right of Excession. Each of its 13 inputs sets the position of one knob. <strong>0 V</strong> turns it fully left, <strong>5 V</strong> puts it at noon and <strong>10 V</strong> turns it fully right. Voltages outside that range stop at the endpoints.</p>
-  <p>Drag a moving knob to take control. When you let go, it glides back to the incoming CV over about 150 ms. Unplug the cable to return to the underlying knob setting.</p>
-  <p>The Boost and Gate switches still control whether their knobs affect the sound. For a full sweep with a bipolar ±5 V LFO, add a 5 V offset.</p>
+  <a class="cv-panel" href="img/ExcessionCV.png" aria-label="View the full-size Excession CV panel">
+    <img src="img/ExcessionCV.png" width="180" height="1140" alt="Excession CV with 13 inputs grouped by tone and volume, boost and output, and gate controls">
+  </a>
+  <div>
+    <p class="eyebrow">Optional Rack expander · 4 HP</p>
+    <h2>Excession CV</h2>
+    <p>Place <strong>Excession CV</strong> immediately to the right of Excession. Each of its 13 inputs sets the position of one knob. <strong>0&nbsp;V</strong> turns it fully left, <strong>5&nbsp;V</strong> puts it at noon and <strong>10&nbsp;V</strong> turns it fully right. Voltages outside that range stop at the endpoints.</p>
+    <p>Drag a moving knob to take control. When you let go, it glides back to the incoming CV over about 150&nbsp;ms. Unplug the cable to return to the underlying knob setting.</p>
+    <p>The Boost and Gate switches still control whether their knobs affect the sound. For a full sweep with a bipolar ±5&nbsp;V LFO, add a 5&nbsp;V offset.</p>
+  </div>
 </section>
 
 <section id="settings">

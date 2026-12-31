@@ -8,21 +8,24 @@ const tracks = [
   ["P90 arpeggio", 10.75, "p90-arpeggio-453384.mp3"],
   ["Slow picking", 38.4, "slow-picking-721687.mp3"],
   ["Bright picking", 37.7778, "bright-picking-697993.mp3"],
-  ["P90 sustain", 9.2031, "p90-sustain-452847.mp3"]
+  ["P90 sustain", 4.6016, "p90-sustain-452847.flac"]
 ];
 // Last field raises the input RMS target in dB, subject to the shared peak ceiling.
 const bassTracks = [
   ["P-Bass", 10.6667, "p-bass-716623.mp3", 3.7],
+  ["Fretless", 19.2, "fretless.flac", 3],
   ["Slow bass", 19.2, "slow-bass-721684.flac", 5.1],
   ["Direct bass", 16.695, "direct-bass-734950.mp3", 3],
   ["Slap bass", 9.6, "slap-bass-413890.mp3", 2.3],
   ["Electric bass", 8.7273, "electric-bass-483130.mp3", 2.8],
-  ["C minor groove", 19.2, "c-minor-groove-412838.mp3", 2.8],
-  ["Fretless", 19.2, "fretless.flac", 3]
+  ["C minor groove", 19.2, "c-minor-groove-412838.mp3", 2.8]
 ];
 let group=0;
-const ampForTab=()=>group===0?1:0; // Guitar uses Lead, Bass uses Bass.
-const defaults=[ampForTab(),2,1,95.25,95.25,64,64,64,64,48,0,0,1,95.25,63.5,0,64,32,64,80,Number($('neural').defaultChecked)];
+const presets=[
+  {amp:1,cab:1}, // Guitar: Lead with GB30
+  {amp:0,cab:0}  // Bass: Bass with GB25
+];
+const defaults=[presets[group].amp,2,presets[group].cab,95.25,95.25,64,64,64,64,48,0,0,1,95.25,63.5,0,64,32,64,80,Number($('neural').defaultChecked)];
 const names=['Amp','Input mode','Cabinet','Volume I','Volume II','Bass','Middle','Treble','Presence','Boost amount','Boost','Bright','Ghost','Output','Room','Host gate','Threshold','Hold','Release','Depth'];
 const menus=[['Bass','Lead','Brown'],['Low','High','Jumped'],['GB25','GB30','JB / GB','EV12','D65','Vee30','Direct']];
 const values=defaults.slice();
@@ -54,8 +57,10 @@ function display(id,read=true){
   const el=controls[id],v=values[id];
   let text;
   if(id<3){
-    el.selectedIndex=v;
     text=menus[id][v];
+    el.textContent=text;
+    const list=document.getElementById(el.getAttribute('aria-controls'));
+    Array.from(list.children).forEach((item,i)=>item.setAttribute('aria-selected',i===v));
   } else if(el.className==='ex-knob'){
     text=(100*v/127).toFixed(1)+'%';
     el.setAttribute('aria-valuenow',v.toFixed(2));
@@ -108,10 +113,96 @@ function place(id,x,y,sprite){
   };
 }
 [5,6,7,8,3,4].forEach((id,i)=>place(id,40+56*i,100,i>=4?1:0));
+let openMenu=null;
+function closeMenu(){
+  if(!openMenu)return;
+  const {button,list}=openMenu;
+  button.setAttribute('aria-expanded','false');
+  button.removeAttribute('aria-activedescendant');
+  list.hidden=true;
+  openMenu=null;
+}
+document.addEventListener('pointerdown',e=>{
+  if(openMenu && !openMenu.button.contains(e.target) && !openMenu.list.contains(e.target))closeMenu();
+});
 menus.forEach((options,id)=>{
-  const el=create('select',id,81+99*id,189);
-  options.forEach(label=>el.add(new Option(label)));
-  el.onchange=()=>set(id,el.selectedIndex);
+  const button=create('button',id,81+99*id,189);
+  button.type='button';
+  button.className='ex-selector';
+  button.setAttribute('role','combobox');
+  button.setAttribute('aria-expanded','false');
+  const list=document.createElement('div');
+  list.id='ex-options-'+id;
+  list.className='ex-options';
+  list.hidden=true;
+  list.setAttribute('role','listbox');
+  list.setAttribute('aria-label',names[id]);
+  button.setAttribute('aria-controls',list.id);
+  face.append(list);
+  let active;
+  function highlight(i){
+    active=i;
+    for(const item of list.children)item.classList.toggle('active',item===list.children[i]);
+    button.setAttribute('aria-activedescendant',list.children[i].id);
+    const item=list.children[i];
+    if(item.offsetTop<list.scrollTop)list.scrollTop=item.offsetTop;
+    else if(item.offsetTop+item.offsetHeight>list.scrollTop+list.clientHeight)
+      list.scrollTop=item.offsetTop+item.offsetHeight-list.clientHeight;
+  }
+  function open(){
+    closeMenu();
+    openMenu={button,list};
+    button.setAttribute('aria-expanded','true');
+    list.hidden=false;
+    const box=button.getBoundingClientRect();
+    const below=innerHeight-box.bottom-8,above=box.top-8;
+    const up=below<list.scrollHeight+4 && above>below;
+    list.style.left=button.style.left;
+    list.style.top=button.style.top;
+    list.style.setProperty('--offset',(box.height/2+2)+'px');
+    list.style.maxHeight=Math.max(44,up?above:below)+'px';
+    list.classList.toggle('above',up);
+    highlight(values[id]);
+  }
+  function choose(i){
+    closeMenu();
+    set(id,i);
+    button.focus({preventScroll:true});
+  }
+  options.forEach((label,i)=>{
+    const item=document.createElement('div');
+    item.id=list.id+'-'+i;
+    item.setAttribute('role','option');
+    item.textContent=label;
+    item.onpointermove=e=>{if(e.pointerType==='mouse' && active!==i)highlight(i);};
+    item.onclick=()=>choose(i);
+    list.append(item);
+  });
+  list.onmousedown=e=>e.preventDefault();
+  button.onclick=()=>list.hidden?open():closeMenu();
+  button.onblur=()=>{if(!list.hidden)closeMenu();};
+  button.onkeydown=e=>{
+    if(e.key==='Tab')return closeMenu();
+    if(e.key==='Escape' && !list.hidden){e.preventDefault();return closeMenu();}
+    if(e.key==='Enter' || e.key===' '){
+      e.preventDefault();
+      if(!e.repeat)list.hidden?open():choose(active);
+      return;
+    }
+    const current=list.hidden?values[id]:active;
+    const n=options.length;
+    let next={ArrowUp:(current+n-1)%n,ArrowDown:(current+1)%n,Home:0,End:n-1}[e.key];
+    if(next===undefined && !e.ctrlKey && !e.metaKey && e.key.length===1){
+      for(let j=1;j<=n;j++){
+        const i=(current+j)%n;
+        if(options[i].toLowerCase().startsWith(e.key.toLowerCase())){next=i;break;}
+      }
+    }
+    if(next===undefined)return;
+    e.preventDefault();
+    if(list.hidden)open();
+    highlight(next);
+  };
 });
 [11,12,10,9,14,13].forEach((id,i)=>place(id,55+50*i,232,i>=3?2:undefined));
 [15,16,17,18,19].forEach((id,i)=>place(id,60+60*i,285,i?3:undefined));
@@ -122,7 +213,8 @@ function displaySettings(){
 displaySettings();
 $('reset').onclick=()=>{
   values.splice(0,values.length,...defaults);
-  values[0]=ampForTab();
+  values[0]=presets[group].amp;
+  values[2]=presets[group].cab;
   displaySettings();
   $('readout').textContent='Amp reset';
   update();
@@ -293,8 +385,10 @@ function selectGroup(g){
     panels[i].hidden=i!==g;
   });
   // The next loop starts a new worker. Leave the outgoing amp alone as it fades.
-  values[0]=ampForTab();
+  values[0]=presets[group].amp;
+  values[2]=presets[group].cab;
   display(0);
+  display(2);
   selectTrack(last[g],playing);
 }
 tabs.forEach((tab,i)=>{
