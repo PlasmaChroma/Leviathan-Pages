@@ -1,0 +1,60 @@
+#demo { padding-inline:clamp(20px,4vw,64px); background:radial-gradient(ellipse at 23% 55%,#b67a3622,transparent 55%),#0a101a }
+#demo button,#demo input,#demo select { font:inherit; accent-color:var(--gold) }
+#demo button:hover { color:#fff; border-color:var(--gold) }
+#demo :focus-visible { outline:2px solid var(--cyan); outline-offset:3px }
+.ex-rig { display:grid; grid-template-columns:minmax(0,1.34fr) minmax(320px,1fr); align-items:center; gap:clamp(20px,3vw,52px) }
+.ex-face { width:100%; aspect-ratio:360/332; background:url(panel.png?v=2) center/100% 100%; position:relative; container-type:inline-size; filter:drop-shadow(0 16px 16px #0008); user-select:none; -webkit-user-select:none }
+.ex-face > * { position:absolute; transform:translate(-50%,-50%); touch-action:none }
+#demo .ex-face button { width:10.5%; aspect-ratio:1; background:transparent; border:0; padding:0; border-radius:50% }
+.ex-face button::before { content:""; position:absolute; inset:-13.492%; background:url(controls.png?v=4) var(--sprite) 0/600% 100%; transform:rotate(var(--turn,0deg)); pointer-events:none }
+#demo .ex-knob { cursor:ns-resize }
+#demo .ex-face select { width:24%; height:6.4%; background:#100f10; color:#ffe9c4; border:1px solid #76604c; text-align:center; font:bold 3cqw/1 system-ui; letter-spacing:.1em; cursor:pointer; border-radius:4px; padding:0; text-transform:uppercase }
+.ex-under,.ex-time,.ex-transport,.ex-neural { display:flex; align-items:center; justify-content:space-between; gap:10px }
+.ex-under { position:relative; font-size:.82rem; color:var(--muted); margin-top:12px }
+#demo .ex-under button { padding:5px 10px; flex:none; border-color:var(--line); background:var(--panel2) }
+.ex-deck { padding:clamp(14px,1.8vw,26px); border:1px solid #334056; border-radius:18px; background:linear-gradient(140deg,#192333,#0d141f); box-shadow:var(--shadow); font-size:.9rem; font-variant-numeric:tabular-nums }
+.ex-transport div { flex:1; line-height:1.3 }
+#ex-state,.ex-time,.ex-neural span { font-size:.78rem; color:var(--muted) }
+#ex-state { margin-top:5px }
+#demo #ex-play { color:#211606; background:linear-gradient(#ffe0a1,#dda658); border:0; font-weight:750; min-width:65px }
+#demo #ex-dry { padding:7px 12px; border-color:#586477; background:#101721 }
+#demo #ex-dry[aria-pressed=true] { color:var(--cyan); border-color:currentColor }
+.ex-wave { position:relative; height:62px; margin:18px 0 4px; background:#080d15; border-radius:7px; overflow:hidden }
+.ex-wave canvas,.ex-wave input { position:absolute; inset:0; width:100%; height:100%; margin:0 }
+.ex-wave input { opacity:0; cursor:pointer }
+.ex-wave:focus-within { outline:2px solid var(--cyan) }
+.ex-time { font-family:monospace }
+.ex-neural { display:flex; align-items:center; justify-content:space-between; gap:10px }
+.ex-under { position:relative; font-size:.82rem; color:var(--muted); margin-top:12px }
+#demo .ex-under button { padding:5px 10px; flex:none; border-color:var(--line); background:var(--panel2) }
+.ex-deck { padding:clamp(14px,1.8vw,26px); border:1px solid #334056; border-radius:18px; background:linear-gradient(140deg,#192333,#0d141f); box-shadow:var(--shadow); font-size:.9rem; font-variant-numeric:tabular-nums }
+.ex-transport div { flex:1; line-height:1.3 }
+#ex-state,.ex-time,.ex-neural span { font-size:.78rem; color:var(--muted) }
+#ex-state { margin-top:5px }
+#demo #ex-play { color:#211606; background:linear-gradient(#ffe0a1,#dda658); border:0; font-weight:750; min-width:65px }
+#demo #ex-dry { padding:7px 12px; border-color:#586477; background:#101721 }
+#demo #ex-dry[aria-pressed=true] { color:var(--cyan); border-color:currentColor }
+.ex-wave { position:relative; height:62px; margin:18px 0 4px; background:#080d15; border-radius:7px; overflow:hidden }
+.ex-wave canvas,.ex-wave input { position:absolute; inset:0; width:100%; height:100%; margin:0 }
+.ex-wave input { opacity:0; cursor:pointer }
+.ex-wave:focus-within { outline:2px solid var(--cyan) }
+.ex-time { font-family:monospace }
+.ex-levels { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:14px 0 8px }
+.ex-levels output { float:right }
+.ex-levels input { display:block; margin:6px 0 0; width:100%; cursor:pointer }
+.ex-neural { justify-content:flex-start; gap:6px; cursor:pointer; padding:8px 0 14px }
+.ex-neural input { margin:0 3px 0 0; width:16px; height:16px }
+.ex-neural span { margin-left:auto }
+.ex-tabs { display:flex; background:#0a101a; padding:3px; border:1px solid #334056; border-radius:10px; margin-bottom:6px }
+#demo .ex-tabs button { flex:1; color:var(--muted); border:1px solid transparent; border-radius:7px; background:none; padding:3px 0; font-weight:650 }
+#demo .ex-tabs button[aria-selected=true] { color:#191309; background:linear-gradient(#ffe0a1,#dda658) }
+#demo .ex-tabs button:hover { border-color:var(--gold) }
+#demo .ex-list button { display:grid; grid-template-columns:2em 1fr auto; align-items:center; text-align:left; width:100%; background:transparent; color:#c5d2e1; padding:4px 10px; border:1px solid transparent; border-radius:7px }
+#demo .ex-list button[aria-pressed=true] { background:#ebcc8010; color:var(--gold); border-color:#ebcc8044 }
+.ex-list small { opacity:.78; font-variant-numeric:tabular-nums }
+@media(max-width:800px){
+  .ex-rig { grid-template-columns:1fr; max-width:570px; margin:auto }
+  .ex-under { font-size:.75rem }
+  .ex-deck { font-size:.85rem }
+}
+@media print { #demo { display:none } }

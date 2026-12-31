@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Excession stereo guitar amplifier manual for Leviathan Pro in VCV Rack 2. Learn channel blending, input modes, cabinets, stereo routing and noise gate settings.">
+<title>Excession User Manual - Leviathan Pro</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ink:#eef6ff; --muted:#a9b7c8; --deep:#070b12; --panel:#0e1520; --panel2:#121b29;
+  --cyan:#1cccd9; --purple:#7a5cff; --gold:#ebcc80; --line:#26364a; --paper:#f7f9fc;
+  --shadow:0 22px 60px rgba(0,0,0,.38);
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; background:radial-gradient(circle at 78% 10%,rgba(122,92,255,.14),transparent 30rem),radial-gradient(circle at 18% 22%,rgba(28,204,217,.11),transparent 28rem),var(--deep); color:var(--ink); line-height:1.62; }
+a { color:#7feaf1; }
+.layout { display:grid; grid-template-columns:250px minmax(0,1fr); max-width:1500px; margin:auto; }
+nav { position:sticky; top:0; height:100vh; padding:30px 24px; border-right:1px solid var(--line); background:rgba(7,11,18,.9); backdrop-filter:blur(18px); overflow:auto; }
+nav .brand-home { display:block; padding:0; border-radius:7px; }
+nav .brand-home:focus-visible { outline:2px solid var(--cyan); outline-offset:4px; }
+nav .brand-lockup { display:block; width:100%; max-width:200px; height:auto; margin:0 0 20px; border-radius:7px; box-shadow:0 10px 30px rgba(0,0,0,.28); }
+nav .brand { font-size:1.25rem; letter-spacing:.18em; font-weight:800; margin-bottom:2px; }
+nav .sub { color:var(--muted); font-size:.78rem; margin-bottom:28px; }
+nav a { display:block; color:#c7d3e1; text-decoration:none; padding:7px 0; font-size:.88rem; }
+nav a:hover { color:#fff; transform:translateX(2px); }
+nav .nav-actions { margin-top:24px; }
+button { border:1px solid rgba(28,204,217,.55); background:rgba(28,204,217,.1); color:var(--ink); padding:9px 12px; border-radius:999px; cursor:pointer; }
+main { min-width:0; }
+.kicker,.eyebrow { color:var(--cyan); text-transform:uppercase; letter-spacing:.2em; font-size:.72rem; font-weight:800; }
+section { position:relative; isolation:isolate; padding:70px clamp(32px,7vw,110px); border-bottom:1px solid var(--line); scroll-margin-top:20px; overflow:hidden; }
+section::before { position:absolute; z-index:0; bottom:0; width:min(58vw,650px); aspect-ratio:959/376; background:url("../img/PerfectWave_KCrop.png") center bottom/contain no-repeat; content:""; opacity:.065; mix-blend-mode:screen; -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%); mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%); pointer-events:none; }
+section:nth-of-type(odd)::before { right:0; transform:scaleX(-1); -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 100%); mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 100%); }
+section:nth-of-type(even)::before { left:-5%; }
+section > * { position:relative; z-index:1; }
+h3 { line-height:1.18; margin:.2rem 0 .45rem; }
+p { margin:.45rem 0 1rem; }
+header,footer { padding:48px clamp(24px,6vw,90px) }
+header p,section p { max-width:75ch; color:#c5d2e1 }
+header p { font-size:1.14rem }
+header .kicker { font-size:.78rem }
+h2 { font-size:clamp(2rem,4vw,3.6rem); line-height:1.08; letter-spacing:-.04em; margin:8px 0 24px }
+h3 { margin-top:1.6em; color:var(--gold) }
+strong { color:var(--ink) }
+figcaption,footer { color:var(--muted); font-size:.9rem; margin-top:12px }
+table { border-collapse:collapse; width:100%; text-align:left }
+th,td { padding:12px 12px 12px 0; border-bottom:1px solid var(--line); vertical-align:top }
+th { color:var(--cyan); width:32% }
+td { color:#c5d2e1 }
+header { display:grid; grid-template-columns:1fr 1.08fr; gap:4%; align-items:center; padding-block:64px; border-bottom:1px solid var(--line); background:radial-gradient(ellipse at 74% 52%,#e9a34918,transparent 52%) }
+header>div { container-type:inline-size }
+h1 { font-size:clamp(2.25rem,20cqi,6.6rem); letter-spacing:-.05em; line-height:1.1; margin:12px 0 22px; background:linear-gradient(125deg,#fff4d9,#f3c886 50%,#cc884a); background-clip:text; color:transparent }
+figure { margin:0; max-width:550px; justify-self:center }
+.panel { position:relative }
+.panel img { display:block; width:100%; height:auto; filter:drop-shadow(0 15px 18px #0008) }
+.panel a { position:absolute; border-radius:6px }
+.panel a:hover,.panel a:focus-visible { outline:2px solid var(--gold); outline-offset:-2px; background:#ebcc801f }
+figcaption { text-align:center }
+section { padding-block:48px }
+@media(max-width:1100px) {
+  .layout { display:block }
+  nav { position:static; height:auto; padding:16px 22px; border-bottom:1px solid var(--line) }
+  nav a { display:inline-block; margin-right:14px }
+  nav .brand-lockup { width:126px; margin:0 }
+  nav .brand-home,.nav-actions { display:inline-block; vertical-align:middle }
+  nav .sub,nav .brand { display:none }
+  nav .nav-actions { margin:0 }
+}
+@media(max-width:760px) {
+  header { grid-template-columns:1fr; gap:30px }
+  header,section,footer { padding:32px 20px }
+  header p { font-size:1rem }
+  nav { padding:12px 20px }
+  nav a { font-size:.81rem; padding:5px 0 }
+  nav .nav-actions { display:none }
+  table,tbody,tr,th,td { display:block; width:auto }
+  th { border:none; padding-bottom:0 }
+  td { padding-top:4px }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
+@media print {
+  .layout,header { display:block }
+  nav,section::before,figcaption { display:none }
+  header,section,footer { padding:10pt 0; overflow:visible }
+  body,body *, .panel img { background:none; color:black; filter:none; box-shadow:none }
+  body { font-size:10pt }
+  h1 { font-size:36pt }
+  h2 { font-size:20pt; margin-bottom:12pt }
+  h2,h3,.eyebrow { break-after:avoid }
+  tr,figure { break-inside:avoid }
+  figure { width:65%; margin:auto }
+}
+</style>
+<link rel="stylesheet" href="demos/excession/demo.css?v=6">
+<script type="module" src="demos/excession/demo.js?v=9"></script>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Manual navigation">
+  <a class="brand-home" href="../index.html#pro-modules"><img class="brand-lockup" src="../img/Branding_Logo_Crop_Only.png" alt="Leviathan Pro manuals"></a>
+  <div class="brand">EXCESSION</div>
+  <div class="sub">LEVIATHAN PRO USER MANUAL</div>
+  <a href="#panel">Main panel</a>
+  <a href="#demo">Interactive demo</a>
+  <a href="#amp">Amp &amp; input modes</a>
+  <a href="#head">Volumes &amp; tone</a>
+  <a href="#cabinet">Cabinet &amp; Room</a>
+  <a href="#gate">Noise gate</a>
+  <a href="#routing">Mono &amp; stereo</a>
+  <a href="#cv">Excession CV</a>
+  <a href="#settings">Right-click options</a>
+  <div class="nav-actions"><button onclick="window.print()">Print / Save PDF</button></div>
+</nav>
+<main>
+<header id="panel">
+  <div>
+    <p class="kicker">Leviathan Pro · VCV Rack 2 · 24 HP</p>
+    <h1>Excession</h1>
+    <p>Excession is a stereo guitar amp and cabinet simulator. Blend two channels to shape the sound before it breaks up. Volume I brings out the attack and Volume II fills in the low end.</p>
+    <p>Choose one of three amp models, pair it with a cabinet and turn up Room to hear the reflections spread across the stereo field.</p>
+  </div>
+  <figure>
+    <div class="panel">
+      <img src="img/Excession.png?v=3" width="1080" height="1140" alt="Excession with six amp knobs, cabinet selectors, switches, gate and four audio jacks">
+      <a style="inset:0 0 83% 0" href="#settings" aria-label="Tube heaters and right-click options"></a>
+      <a style="inset:17% 0 66% 0" href="#head" aria-label="Volumes and tone controls"></a>
+      <a style="inset:42% 34% 46% 6%" href="#amp" aria-label="Amp and input selectors"></a>
+      <a style="inset:42% 6% 46% 66%" href="#cabinet" aria-label="Cabinet selector"></a>
+      <a style="inset:54% 36% 33% 6%" href="#head" aria-label="Bright, Ghost and Boost"></a>
+      <a style="inset:54% 6% 33% 64%" href="#cabinet" aria-label="Room and Output"></a>
+      <a style="inset:67% 6% 18% 6%" href="#gate" aria-label="Noise gate controls"></a>
+      <a style="inset:82% 0 0 0" href="#routing" aria-label="Audio input and output jacks"></a>
+    </div>
+    <figcaption>Select a panel area to read about its controls. <a href="img/Excession.png?v=3">Full size</a></figcaption>
+  </figure>
+</header>
+
+<section id="demo" aria-labelledby="demo-title">
+  <p class="eyebrow">Interactive demo</p>
+  <h2 id="demo-title">Play Excession</h2>
+  <div class="ex-rig">
+    <div class="ex-stack">
+      <div class="ex-face" role="group" aria-label="Amp and cabinet controls"></div>
+      <div class="ex-under"><output id="ex-readout">Drag knobs up or down · Double-click to reset</output>
+        <button type="button" id="ex-reset">Reset amp</button></div>
+    </div>
+    <div class="ex-deck">
+      <div class="ex-transport">
+        <button id="ex-play" type="button" disabled>Play</button>
+        <div><strong id="ex-title">Strat DI</strong><div id="ex-state" role="status">Stereo loop</div></div>
+        <button id="ex-dry" type="button" aria-pressed="false">Bypass</button>
+      </div>
+      <div class="ex-wave">
+        <canvas width="900" height="120" aria-hidden="true"></canvas>
+        <input type="range" id="ex-seek" aria-label="Loop position" min="0" max="1000" value="0">
+      </div>
+      <div class="ex-time"><span id="ex-now">0:00</span><span id="ex-duration">0:27</span></div>
+      <label class="ex-neural"><input id="ex-neural" type="checkbox" checked> Neural model <span>More CPU</span></label>
+      <div class="ex-tabs" role="tablist" aria-label="Loop instrument">
+        <button type="button" role="tab" id="ex-tab-guitar" aria-controls="ex-guitar" aria-selected="true">Guitar</button>
+        <button type="button" role="tab" id="ex-tab-bass" aria-controls="ex-bass" aria-selected="false" tabindex="-1">Bass</button>
+      </div>
+      <div class="ex-list" id="ex-guitar" role="tabpanel" aria-labelledby="ex-tab-guitar"></div>
+      <div class="ex-list" id="ex-bass" role="tabpanel" aria-labelledby="ex-tab-bass" hidden></div>
+      <noscript>Enable JavaScript to use the interactive demo.</noscript>
+    </div>
+  </div>
+</section>
+
+<section id="amp">
+  <p class="eyebrow">Cabinet selectors</p>
+  <h2>Amp &amp; input modes</h2>
+  <p>Choose <strong>Bass</strong> for a fuller low end, <strong>Lead</strong> for a brighter attack or <strong>Brown</strong> for more gain and compression. Try switching amps while holding a chord, then match the level with Output.</p>
+  <h3>Do I need Jumped to use both volumes?</h3>
+  <p>No. Both volume knobs work in all three modes. <strong>Input</strong> selects how the signal feeds the two channels inside the amp. The jacks at the bottom determine whether you process mono or stereo audio.</p>
+  <table aria-label="Input modes"><tbody>
+    <tr><th scope="row">Low</th><td>Feeds both low-sensitivity inputs. Start here for a cleaner sound or a hot synth signal.</td></tr>
+    <tr><th scope="row">High</th><td>Feeds both high-sensitivity inputs. Expect more drive and a brighter edge at the same volume settings.</td></tr>
+    <tr><th scope="row">Jumped</th><td>Models a signal entering High I with a short cable from Low I to High II. Channel II contributes slightly less gain and treble than in High mode.</td></tr>
+  </tbody></table>
+</section>
+
+<section id="head">
+  <p class="eyebrow">Shaping the drive</p>
+  <h2>Volumes &amp; tone</h2>
+  <p>Volume I, Volume II and Output default to 75%.</p>
+  <p>Set the channel blend first. Turning up both channels pushes the shared amp stages harder. To make a patch quieter while keeping that drive, turn down Output.</p>
+  <table aria-label="Amplifier controls"><tbody>
+    <tr><th scope="row">Vol I / Vol II</th><td>Blend the bright and normal channels. Raise I for pick attack and definition. Raise II for warmth and body.</td></tr>
+    <tr><th scope="row">Bass / Middle / Treble</th><td>Shape the lows, mids and highs together. The controls interact. If a driven sound gets muddy, ease back Bass before adding Treble.</td></tr>
+    <tr><th scope="row">Presence</th><td>Adjust the upper edge of the sound. Try it on the attack of a plucked note after setting Treble.</td></tr>
+    <tr><th scope="row">Bright</th><td>Adds high end to channel I. Listen with Volume I turned down a little, where the effect is easiest to hear.</td></tr>
+    <tr><th scope="row">Ghost</th><td>Adds a subtle ripple to the amp response. Hold a single note and listen for a faint beating underneath it.</td></tr>
+    <tr><th scope="row">Boost / Amount</th><td>Switch Boost on to push the amp harder. Amount sets the strength and remembers its position when Boost is off. At zero, Boost has no effect.</td></tr>
+  </tbody></table>
+</section>
+
+<section id="cabinet">
+  <p class="eyebrow">After the amp</p>
+  <h2>Cabinet &amp; Room</h2>
+  <p>The <strong>Cabinet</strong> menu offers GB25, GB30, JB / GB, EV12, D65 and Vee30. Play the same short phrase through each one and listen for changes in the low end and the bite of the upper mids.</p>
+  <p><strong>Room</strong> blends in stereo reflections and defaults to 50%. At 0% a little room remains, about 36 dB below the full setting. Choose <strong>Direct</strong> to remove the cabinet and Room together, for example when feeding an external speaker simulator.</p>
+  <p><strong>Output</strong> sets the final level. Turn it down before comparing a cabinet with Direct, which can expose more high frequencies.</p>
+</section>
+
+<section id="gate">
+  <p class="eyebrow">Noise control</p>
+  <h2>Noise gate</h2>
+  <p>Switch on <strong>Gate</strong> and pause between notes. Raise Thresh until the background noise drops away, then play your quietest note to check it still opens the gate.</p>
+  <table aria-label="Gate settings"><tbody>
+    <tr><th scope="row">Thresh</th><td>Sets the input level required to open the gate. Lower it if soft notes disappear.</td></tr>
+    <tr><th scope="row">Hold</th><td>Keeps the gate open after the input falls below threshold. Increase it if the gate chatters between notes.</td></tr>
+    <tr><th scope="row">Release</th><td>Sets how gradually the sound fades after Hold. Increase it if sustained notes end abruptly.</td></tr>
+    <tr><th scope="row">Depth</th><td>Sets how much the closed gate turns down the sound. Reduce it for a gentler noise reduction.</td></tr>
+  </tbody></table>
+  <p>The gate listens to the input and attenuates the amp before the cabinet and Room. Existing reflections can still ring out.</p>
+</section>
+
+<section id="routing">
+  <p class="eyebrow">Audio jacks</p>
+  <h2>Mono &amp; stereo</h2>
+  <table aria-label="Audio routing"><tbody>
+    <tr><th scope="row">IN L only</th><td>One amp feeds both outputs. Take both outputs for stereo Room or OUT L for a single output.</td></tr>
+    <tr><th scope="row">IN L and IN R</th><td>Two independent amp and cabinet paths share the panel settings. Room blends reflections across the stereo field.</td></tr>
+    <tr><th scope="row">IN R only</th><td>The dry sound stays on OUT R. Reflections can reach OUT L. Move a single mono source to IN L to hear it on both sides.</td></tr>
+  </tbody></table>
+  <p>Rack bypass follows the same jack routing without the amp, cabinet or reflections. If you mix processed audio with a parallel dry path, allow for about 17 ms of module latency at 48 kHz.</p>
+</section>
+
+<section id="cv">
+  <p class="eyebrow">Optional Rack expander · 4 HP</p>
+  <h2>Excession CV</h2>
+  <p>Place <strong>Excession CV</strong> immediately to the right of Excession. Each of its 13 inputs sets the position of one knob. <strong>0 V</strong> turns it fully left, <strong>5 V</strong> puts it at noon and <strong>10 V</strong> turns it fully right. Voltages outside that range stop at the endpoints.</p>
+  <p>Drag a moving knob to take control. When you let go, it glides back to the incoming CV over about 150 ms. Unplug the cable to return to the underlying knob setting.</p>
+  <p>The Boost and Gate switches still control whether their knobs affect the sound. For a full sweep with a bipolar ±5 V LFO, add a 5 V offset.</p>
+</section>
+
+<section id="settings">
+  <p class="eyebrow">Context menu</p>
+  <h2>Right-click options</h2>
+  <h3>Neural Model (More CPU)</h3>
+  <p>Enables an additional correction inside the amp. Try it with the channel volumes turned up and compare the attack and sustain at matched levels. The browser demo starts with Neural Model on. In Rack it starts off and saves with the patch. When enabled, it stays active while the gate is closed. Turn it off to reduce CPU use.</p>
+  <h3>Reset Tube Heaters</h3>
+  <p>Restarts the 99.9-second warm-up animation. Audio and knob settings stay unchanged.</p>
+</section>
+<footer>Excession User Manual · Leviathan Pro · <a href="../index.html#pro-modules">All manuals</a></footer>
+</main>
+</div>
+</body>
+</html>

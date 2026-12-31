@@ -71,6 +71,9 @@
     .badge-planned { display:inline-block; padding:4px 10px; border-radius:999px; font-size:.68rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; background:rgba(255,255,255,.04); color:var(--muted); border:1px solid var(--line); }
 
     footer { display:flex; justify-content:space-between; gap:28px; padding:28px 0; border-top:1px solid var(--line); color:var(--muted); font-size:.78rem; }
+    .excession-card { grid-column:1/-1; }
+    .excession-card .module-preview { background:radial-gradient(ellipse,#ce8b462e,transparent 75%); }
+    .excession-card img { width:min(100%,300px); max-height:290px; }
     .pelagic-preview { flex-direction:column; padding:14px; }
     .pelagic-preview img { width:min(100%,270px); }
     @media (max-width:760px) {
@@ -120,7 +123,7 @@
             <p class="eyebrow">Flagship & Premium Instruments</p>
             <h2 id="pro-modules-title">Leviathan Pro</h2>
           </div>
-          <p class="section-note">Explore Pelagic’s semi-modular voice and Bifurx’s dual-focus filtering and spectrum analysis.</p>
+          <p class="section-note">Explore Pelagic’s semi-modular voice, Bifurx’s dual filters and Excession’s stereo guitar amp.</p>
         </header>
 
         <div class="manual-grid">
@@ -147,6 +150,18 @@
               <p class="eyebrow">Semi-modular synthesizer</p>
               <h3>Pelagic</h3>
               <p>Trace the internal connections, compare Dynamics models, and patch Slope, Contour and MIDI B into the voice.</p>
+              <div class="open-label">Open user manual <span aria-hidden="true">→</span></div>
+            </div>
+          </a>
+          <a class="manual-card excession-card" href="manuals/Excession_User_Manual.html" aria-label="Open the Excession user manual">
+            <div class="module-preview">
+              <img src="manuals/img/Excession.png" alt="Excession amp head and speaker cabinet">
+            </div>
+            <div class="manual-copy">
+              <span class="status">Manual available</span>
+              <p class="eyebrow">Stereo guitar amplifier</p>
+              <h3>Excession</h3>
+              <p>Blend the bright and normal channels, compare three amp models and six cabinets, and add stereo room reflections to a guitar or synth patch.</p>
               <div class="open-label">Open user manual <span aria-hidden="true">→</span></div>
             </div>
           </a>
