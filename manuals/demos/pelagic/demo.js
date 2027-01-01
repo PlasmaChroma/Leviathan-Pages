@@ -62,7 +62,7 @@
         CONTOUR_SUSTAIN: 0.7,
         CONTOUR_DECAY: 0.28,
         CONTOUR_RESPONSE: 0.95,
-        BALANCE: 0.85,
+        BALANCE: 0.7244554784992943, // 20% FUND, 80% OVR
         DYNAMICS: 0.95,
         LINE_LEVEL: 0.8
       },
