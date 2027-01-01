@@ -18,12 +18,12 @@
     [16, -12, 1.8, 1], [18, -5, .75, .8], [19, 0, 1.8, .95], [21, 5, 1.6, .85],
     [23, 3, .8, .75], [24, 2, 2.5, .95], [27, -2, .8, .8], [28, -5, 3, .95]
   ];
-  // Low D pedal with late offbeats and a quieter octave reply.
+  // Low D, a late fifth and a soft octave reply. Let the last E decay into the downbeat.
   const dub = [
-    [0,-7,1.35,1], [3.08,0,.48,.76], [5.58,-7,1.15,.94],
-    [8,-7,.66,.91], [9.58,-4,.38,.68], [11.08,0,1.65,.98], [14.58,5,.4,.54],
-    [16,-7,1.35,1], [19.08,0,.48,.76], [21.58,-9,1.15,.94],
-    [24,-12,1.85,.96], [27.08,-5,.52,.8], [29.58,-4,.45,.72], [31.08,-5,.58,.81]
+    [0,-7,1.62,1], [3.08,0,.36,.69], [5.58,-7,.92,.91],
+    [8,-7,.74,.94], [9.58,-4,.32,.61], [11.08,0,1.32,.86], [14.58,5,.28,.53],
+    [16,-7,1.62,1], [19.08,0,.36,.69], [21.58,-9,1.18,.89],
+    [24,-12,1.94,.98], [27.08,-4,.56,.77], [30.58,-5,.38,.66]
   ];
   // Sixteenth-note pulse. Repeat the upper voice over changing bass notes,
   // leaving a breath at the end of each two-bar phrase.
@@ -54,7 +54,7 @@
         OVERTONE_CV_AMOUNT: 0.4,
         MULTIPLY: 0.3062500000000002,
         MULTIPLY_CV_AMOUNT: 0.5979164123535153,
-        SLOPE_CYCLE: 0,
+        SLOPE_CYCLE: 1,
         SLOPE_RISE: 0.6106249999999992,
         SLOPE_FALL: 0.74,
         SLOPE_RESPONSE: 0.6197917938232416,
@@ -88,14 +88,14 @@
         SLOPE_FALL: 0.7972914123535163,
         SLOPE_RESPONSE: 0.6718749999999992,
         CONTOUR_ONSET: 0.3135417938232423,
-        CONTOUR_SUSTAIN: 0.5489585876464854,
-        CONTOUR_DECAY: 0.3424996185302728,
-        CONTOUR_RESPONSE: 0.95,
+        CONTOUR_SUSTAIN: 0.45,
+        CONTOUR_DECAY: 0.49,
+        CONTOUR_RESPONSE: 0.74,
         BALANCE: 0.5375001907348631,
         DYNAMICS: 1,
         LINE_LEVEL: 1
       },
-      settings: {model: "Vactrol Combo", quality: "High", monitor: "Line", retrigger: "Analog"},
+      settings: {model: "OTA", quality: "High", monitor: "Line", retrigger: "Analog"},
       cables: [
         {from: "CONTOUR", to: "MULTIPLY_CV", color: "#59bfff"},
         {from: "SLOPE", to: "OVERTONE_CV", color: "#ffbc58"}
@@ -380,6 +380,8 @@
       engine.textContent = 'The Pelagic panel could not load. Reload the page to retry.';
     });
   }
+  const requestedMode = new URLSearchParams(location.search).get('mode');
+  if (Array.from(mode.options).some(option => option.value === requestedMode)) mode.value = requestedMode;
   mode.onchange();
   demo.hidden = false;
 })();
