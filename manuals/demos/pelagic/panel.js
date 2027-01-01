@@ -85,7 +85,7 @@ async function createPelagicPanel(change,tapTempo,layoutUrl) {
     add(wiring,'path',{d:plasma,fill:'none',stroke,'stroke-width':width,opacity,'stroke-linejoin':'round'});
 
   // The panel's normalled routes use absolute M/L/H/V segments. Round each
-  // junction once with the same 6 px tangent arcs as NormalledConduit.
+  // junction once, trimming 6 px on each side as in NormalledConduit.
   function roundedRoute(id,split,along) {
     const points=[];
     let x=0,y=0;
@@ -107,7 +107,7 @@ async function createPelagicPanel(change,tapTempo,layoutUrl) {
       const ex=c.x-b.x, ey=c.y-b.y, next=Math.hypot(ex,ey);
       const turn=Math.atan2(dx*ey-dy*ex,dx*ex+dy*ey);
       const tangent=Math.tan(Math.abs(turn)/2);
-      const trim=Math.min(6*tangent,distance/2,next/2);
+      const trim=tangent ? Math.min(6,distance/2,next/2) : 0;
       const radius=tangent ? trim/tangent : 0;
       d+=' L'+(b.x-dx*trim/distance)+' '+(b.y-dy*trim/distance);
       if (trim) d+=' A'+radius+' '+radius+' 0 0 '+Number(turn>0)+' '+
