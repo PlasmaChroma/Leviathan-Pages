@@ -21,14 +21,23 @@
 #voice-svg .jack.selected .hit { stroke:#fff4cd; stroke-width:1.8 }
 #voice-svg .jack.incompatible { opacity:.32 }
 #voice-svg .jack.dragging { cursor:grabbing }
-#voice-svg .tube { stroke-dasharray:var(--cut) 0 720 0 }
-#voice-svg .broken .tube { stroke-dasharray:calc(var(--cut) - 8px) 16 720 0 }
+#voice-svg .tube { stroke-dasharray:var(--cut) 0 var(--length) 0 }
+#voice-svg .broken .tube { stroke-dasharray:var(--stubs) }
 #voice-svg .broken .flow { opacity:.13 }
-#voice-svg .ferrule { opacity:0 }
-#voice-svg .broken .ferrule { opacity:1; transform:translateX(var(--shift)) }
+#voice-svg .ferrule { opacity:0; offset-distance:var(--cut) }
+#voice-svg .broken .ferrule { opacity:1; offset-distance:var(--stop) }
+#voice-svg .pulse { display:none }
+@keyframes pelagic-flow {
+  from { stroke-dashoffset:8px }
+  to { stroke-dashoffset:calc(-1 * var(--length)) }
+}
 @media (prefers-reduced-motion:no-preference) {
-  #voice-svg .tube { transition:stroke-dasharray .28s ease-in-out }
-  #voice-svg .flow, #voice-svg .ferrule { transition:opacity .28s, transform .28s ease-in-out }
+  #voice-svg .tube { transition:stroke-dasharray .286s ease-in-out }
+  #voice-svg .flow, #voice-svg .ferrule { transition:opacity .286s ease-in-out, offset-distance .286s ease-in-out }
+  #voice-svg .in-view .conduit:not(.broken) .pulse {
+    display:inline; stroke-dasharray:8 var(--length);
+    animation:pelagic-flow var(--travel) linear .286s infinite backwards;
+  }
 }
 #voice-readout { font: .86rem ui-monospace,monospace; color:var(--gold) }
 .voice-strip button { font-size:.76rem; padding:6px 12px }

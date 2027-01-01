@@ -162,10 +162,10 @@
     <circle id="MATH_SUM1_OUTPUT" cx="31" cy="347" r="12.25" fill="#58d4db" fill-opacity="0.55" stroke="#58d4db" stroke-width="0.8">
       <title id="title49">MATH_SUM1_OUTPUT: 24.5 px; outputs</title>
     </circle>
-    <circle id="TRIANGLE_OUTPUT" cx="208.42464" cy="165.75237" r="12.25" fill="#58d4db" fill-opacity="0.55" stroke="#58d4db" stroke-width="0.8">
+    <circle id="TRIANGLE_OUTPUT" cx="249.47116" cy="165.75237" r="12.25" fill="#58d4db" fill-opacity="0.55" stroke="#58d4db" stroke-width="0.8">
       <title id="title51">TRIANGLE_OUTPUT: 24.5 px; outputs</title>
     </circle>
-    <circle id="SQUARE_OUTPUT" cx="249.47116" cy="165.75237" r="12.25" fill="#58d4db" fill-opacity="0.55" stroke="#58d4db" stroke-width="0.8">
+    <circle id="SQUARE_OUTPUT" cx="208.42464" cy="165.75237" r="12.25" fill="#58d4db" fill-opacity="0.55" stroke="#58d4db" stroke-width="0.8">
       <title id="title52">SQUARE_OUTPUT: 24.5 px; outputs</title>
     </circle>
     <circle id="SLOPE_EOC_OUTPUT" cx="389" cy="273.47522" r="12.25" fill="#58d4db" fill-opacity="0.55" stroke="#58d4db" stroke-width="0.8">
@@ -259,6 +259,7 @@
     <path id="NORMAL_CONTOUR_TO_DYNAMICS" d="M 674.56097,222.21797 L 625.25928,150.52373" fill="none" stroke="#40d9ff" stroke-width="2" style="display:inline" />
     <path id="NORMAL_MIDI_A_TO_PITCH_INPUT" d="M 88,70.47776 H 136 V 118 H 147.11874" fill="none" stroke="#40d9ff" stroke-width="2" style="display:inline" />
     <path id="NORMAL_MIDI_A_TO_GATE" d="M 88,76.47776 H 124 V 350 H 430.65689 L 458,322.65689" fill="none" stroke="#40d9ff" stroke-width="2" style="display:inline" />
+    <path id="NORMAL_TRIANGLE_TO_FUND" d="M 249.47116,165.75237 L 274,141.22353 V 93 H 464 L 476,105" fill="none" stroke="#40d9ff" stroke-width="2" style="display:inline" />
     <path id="NORMAL_SLOPE_TO_MULTIPLY" d="M 389,224.96806 L 435,167" fill="none" stroke="#40d9ff" stroke-width="2" style="display:inline" />
   </g>
 </svg>

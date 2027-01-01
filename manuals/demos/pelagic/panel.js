@@ -84,33 +84,78 @@ async function createPelagicPanel(change,tapTempo,layoutUrl) {
   for (const [stroke,width,opacity] of [['#01060a',4,.8],['#fb8925',2.7,.5],['#fb8925',1.6,1],['#ffe6a1',.65,1]])
     add(wiring,'path',{d:plasma,fill:'none',stroke,'stroke-width':width,opacity,'stroke-linejoin':'round'});
 
+  // The panel's normalled routes use absolute M/L/H/V segments. Round each
+  // junction once with the same 6 px tangent arcs as NormalledConduit.
+  function roundedRoute(id,split,along) {
+    const points=[];
+    let x=0,y=0;
+    for (const command of anchor(id).getAttribute('d').match(/[MLHV][^MLHV]*/g)) {
+      const [a,b]=command.slice(1).trim().split(/[ ,]+/).map(Number);
+      if (command[0]==='V') y=a;
+      else if (command[0]==='H') x=a;
+      else { x=a; y=b; }
+      points.push({x,y});
+    }
+    let d='M'+points[0].x+' '+points[0].y, length=0, cut, previousTrim=0;
+    for (let i=1;i<points.length;i++) {
+      const a=points[i-1], b=points[i], c=points[i+1];
+      const dx=b.x-a.x, dy=b.y-a.y, distance=Math.hypot(dx,dy);
+      // The split is specified on the original straight segment, before trimming.
+      if (i===split) cut=length+distance*along-previousTrim;
+      length+=distance-previousTrim;
+      if (!c) { d+=' L'+b.x+' '+b.y; break; }
+      const ex=c.x-b.x, ey=c.y-b.y, next=Math.hypot(ex,ey);
+      const turn=Math.atan2(dx*ey-dy*ex,dx*ex+dy*ey);
+      const tangent=Math.tan(Math.abs(turn)/2);
+      const trim=Math.min(6*tangent,distance/2,next/2);
+      const radius=tangent ? trim/tangent : 0;
+      d+=' L'+(b.x-dx*trim/distance)+' '+(b.y-dy*trim/distance);
+      if (trim) d+=' A'+radius+' '+radius+' 0 0 '+Number(turn>0)+' '+
+        (b.x+ex*trim/next)+' '+(b.y+ey*trim/next);
+      length+=radius*Math.abs(turn)-trim;
+      previousTrim=trim;
+    }
+    return {d, length, cut:cut ?? length/2};
+  }
+
   // Only a patch at the destination interrupts a normalled connection.
-  // The two MIDI breaks sit on the straight runs used by the Rack panel.
-  function conduit(id,input,fraction=.5) {
-    const d=anchor(id).getAttribute('d');
-    const group=add(wiring,'g',{class:'conduit','data-input':input,fill:'none','stroke-linejoin':'round'});
+  function conduit(id,input,{split,along=.5,source=20,destination=20}={}) {
+    const {d,length,cut}=roundedRoute(id,split,along);
+    const left=Math.min(source,cut*.75), right=Math.min(destination,(length-cut)*.75);
+    const group=add(wiring,'g',{class:'conduit','data-input':input,fill:'none',
+      'stroke-linejoin':'round','stroke-linecap':'round'});
     const tube=add(group,'g',{class:'tube'});
-    const body=add(tube,'path',{d,stroke:'#070c12','stroke-width':5.5});
-    add(tube,'path',{d,stroke:'#3e4e5a','stroke-width':3.8});
-    add(tube,'path',{d,stroke:'#101f2a','stroke-width':2.5});
+    for (const [stroke,width] of [['#070c12',5.5],['#3e4e5a',3.8],['#101f2a',2.5]])
+      add(tube,'path',{d,stroke,'stroke-width':width});
     const light=add(tube,'g',{class:'flow'});
+    add(light,'path',{d,stroke:'#2bd9ff','stroke-width':5,opacity:.12});
     add(light,'path',{d,stroke:'#2bd9ff','stroke-width':1.4});
-    add(light,'path',{d,stroke:'#bfffff','stroke-width':.45});
-    const length=body.getTotalLength(), at=length*fraction;
-    const p=body.getPointAtLength(at), q=body.getPointAtLength(at+1);
-    const angle=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
-    const ends=add(group,'g',{transform:'translate('+p.x+' '+p.y+') rotate('+angle+')',stroke:'#87b8d9','stroke-width':1.1});
-    for (const direction of [-1,1])
-      add(ends,'path',{class:'ferrule',d:'M0 -2.2V2.2',style:'--shift:'+(direction*8)+'px'});
-    tube.style.setProperty('--cut',at+'px');
+    add(light,'path',{d,stroke:'#bfffff','stroke-width':.45,opacity:.85});
+    group.style.setProperty('--cut',cut+'px');
+    group.style.setProperty('--length',length+'px');
+    tube.style.setProperty('--stubs',left+'px '+(length-left-right)+'px '+right+'px 0');
+    // Follow the same path as the stroke so the caps rotate through the bends.
+    for (const stop of [left,length-right]) {
+      const cap=add(group,'path',{class:'ferrule',d:'M0 -2.2V2.2',stroke:'#87b8d9','stroke-width':1.1});
+      cap.style.offsetPath='path("'+d+'")';
+      cap.style.setProperty('--stop',stop+'px');
+    }
+    const pulse=add(group,'path',{class:'pulse',d,stroke:'#d9ffff','stroke-width':1.1,opacity:.7});
+    pulse.style.setProperty('--travel',(length+8)/60+'s');
     return ()=>group.classList.toggle('broken',patched(input));
   }
   const conduits=[
+    conduit('NORMAL_TRIANGLE_TO_FUND','BALANCE_EXT',{split:3,destination:17}),
     conduit('NORMAL_SLOPE_TO_MULTIPLY','MULTIPLY_CV'),
     conduit('NORMAL_CONTOUR_TO_DYNAMICS','DYNAMICS_CV'),
-    conduit('NORMAL_MIDI_A_TO_PITCH_INPUT','PITCH',.673),
-    conduit('NORMAL_MIDI_A_TO_GATE','CONTOUR_GATE',.671)
+    conduit('NORMAL_MIDI_A_TO_PITCH_INPUT','PITCH',{split:2,source:15,destination:7}),
+    conduit('NORMAL_MIDI_A_TO_GATE','CONTOUR_GATE',{split:3,along:.425,source:15})
   ];
+  // Avoid continuous pulse repaints while reading other parts of the manual.
+  new IntersectionObserver(entries=>{
+    wiring.classList.toggle('in-view',entries[entries.length-1].isIntersecting);
+  }).observe(svg);
+
   function artwork(g,file,r) {
     return add(g,'image',{href:new URL('controls/'+file,layoutUrl),x:-r,y:-r,width:2*r,height:2*r});
   }

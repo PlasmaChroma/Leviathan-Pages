@@ -290,7 +290,7 @@ aside { border-left:3px solid var(--cyan); padding:14px 20px; background:#1cccd9
       <div id="demo-phrase" aria-hidden="true"></div>
       <small>Each mode keeps its own patch, tempo and octave until you reload the page. Reset patch restores the current mode’s defaults.</small>
       <small>Keys starts with the original demo patch and no cables. Hold Z for a steady note at MIDI 60 or Q for MIDI 72. Use the backtick key to move down an octave and 1 to move up. The last note you press takes priority. Release it to return to a held note.</small>
-      <small>Drag a cable between a cyan output and a purple input in either direction. Patching a normalled input opens a gap in its blue line. Drag a plug to move it, or drop it on empty space to unplug. Ctrl-drag to stack a new cable. Shift-click removes the top plug. Esc cancels.</small>
+      <small>Drag a cable between a cyan output and a purple input in either direction. Patching a normalled input retracts its blue line to two short ends. Unplug the last cable to restore it. Drag a plug to move it, or drop it on empty space to unplug. Ctrl-drag to stack a new cable. Shift-click removes the top plug. Esc cancels.</small>
       <small>Drag knobs vertically and hold Shift for fine adjustments. Double-click a knob or focus it and press Enter to restore its Rack default. You can also tap two jacks to patch.</small>
       <small>Try Slope ENV OUT → Overtone CV and turn up the small Overtone amount. Melody triggers Slope and gates Contour. For a repeating sweep on a held tone, turn on Cycle.</small>
       <small>Press TAP TEMPO twice or set Clock BPM (10–600) independently of Melody BPM. At 120 BPM, CLOCK rises every half second and RAND picks a new 0–10 V value on each rise. Patch pulses into TEMPO to take over both outputs. Unplug to resume the internal clock. Try CLOCK → Slope TRIG and RAND → Multiply CV.</small>
@@ -311,7 +311,7 @@ aside { border-left:3px solid var(--cyan); padding:14px 20px; background:#1cccd9
 <section id="routing">
   <p class="eyebrow">Signal flow</p>
   <h2>Internal connections</h2>
-  <p>The blue lines on the panel trace the internal control routes. A cable at the destination replaces its source. Taking a copy from an output leaves the route intact.</p>
+  <p>The blue lines trace internal audio and control routes, including the triangle output to FUND. A cable at the destination replaces its source. Taking a copy from an output leaves the route intact.</p>
   <table aria-label="Default input sources">
     <tr><th scope="row">1V/OCT</th><td>MIDI A CV sets pitch. Patch here to sequence pitch externally while keeping MIDI articulation.</td></tr>
     <tr><th scope="row">Contour GATE</th><td>MIDI A gate triggers and holds Contour. A cable here takes over articulation independently of pitch.</td></tr>
